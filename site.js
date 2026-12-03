@@ -8,7 +8,7 @@ const pages = [
 ];
 const current = document.body.dataset.page || "home";
 const navItems = current === "home"
-  ? `<a href="#theme" data-zh="會議主題" data-en="Theme">會議主題</a><a href="#tracks" data-zh="六大子題" data-en="Six Tracks">六大子題</a><a href="#contact" data-zh="聯絡方式" data-en="Contact">聯絡方式</a>`
+  ? `<span class="home-nav-desktop"><a href="#main" data-zh="最新消息" data-en="Latest News">最新消息</a><a href="program.html" data-zh="會議議程" data-en="Program">會議議程</a><a href="speakers.html" data-zh="演講者" data-en="Speakers">演講者</a><a href="call-for-papers.html" data-zh="投稿資訊" data-en="Call for Papers">投稿資訊</a></span><span class="home-nav-mobile"><a href="#theme" data-zh="會議主題" data-en="Theme">會議主題</a><a href="#tracks" data-zh="六大子題" data-en="Six Tracks">六大子題</a><a href="#contact" data-zh="聯絡方式" data-en="Contact">聯絡方式</a></span>`
   : pages.map(([slug, zh, en]) => `<a href="${slug}.html" ${current === slug ? 'aria-current="page"' : ""} data-zh="${zh}" data-en="${en}">${zh}</a>`).join("");
 const wordmark = current === "home"
   ? `<img class="home-institute-logo" src="assets/cid-logo.png" alt="中華民國設計學會 Chinese Institute of Design"><span class="home-brand-divider" aria-hidden="true"></span><span class="home-brand-event" data-zh="2027 國際設計學術研討會" data-en="2027 International Design Symposium">2027 國際設計學術研討會</span>`
@@ -47,8 +47,8 @@ const homeFooter = `
       <div class="home-footer-unit"><small class="home-footer-label" data-zh="指導單位" data-en="Supervised by">指導單位</small><div class="home-footer-body"><img class="home-footer-nstc-logo" src="assets/nstc-logo.png" alt="國家科學及技術委員會 National Science and Technology Council"></div></div>
     </div>
     <div class="home-footer-meta">
-      <p class="home-footer-copyright" data-zh="2027© CID2027 中華民國設計學會第 32 屆學術研究成果研討會－臺北科技大學設計學系 | All Rights Reserved" data-en="2027© CID2027 Chinese Institute of Design 32nd Academic Research Symposium – Department of Design, National Taipei University of Technology | All Rights Reserved">2027© CID2027 中華民國設計學會第 32 屆學術研究成果研討會－臺北科技大學設計學系 | All Rights Reserved</p>
-      <p class="home-footer-contact"><span data-zh="聯絡方式：" data-en="Contact: ">聯絡方式：</span><a href="mailto:cid20270522@gmail.com">cid20270522@gmail.com</a></p>
+      <p class="home-footer-copyright"><span data-zh="2027© CID2027 中華民國設計學會" data-en="2027© CID2027 Chinese Institute of Design">2027© CID2027 中華民國設計學會</span> <br class="home-footer-mobile-break"> <span data-zh="第 32 屆學術研究成果研討會–" data-en="32nd Academic Research Symposium –">第 32 屆學術研究成果研討會–</span> <br class="home-footer-mobile-break"> <span data-zh="臺北科技大學設計學院" data-en="Department of Design, National Taipei University of Technology">臺北科技大學設計學院</span> <br class="home-footer-mobile-break"> <span data-zh="All Rights Reserved" data-en="All Rights Reserved">All Rights Reserved</span></p>
+      <p class="home-footer-contact"><span data-zh="聯絡方式： " data-en="Contact: ">聯絡方式： </span><a href="mailto:cid20270522@gmail.com">cid20270522@gmail.com</a></p>
     </div>
   </div></footer>`;
 document.querySelector("#site-header").innerHTML = header;

@@ -2019,3 +2019,8 @@ body[data-page="home"] .home-track-list a.link-disabled {
     border-bottom: 0;
   }
 }
+
+/* Hide hamburger menu controls at every viewport size. */
+.menu-btn {
+  display: none !important;
+}

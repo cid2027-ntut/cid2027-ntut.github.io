@@ -1576,3 +1576,446 @@ body[data-page="home"] .home-track-list a.link-disabled {
     font-size: 0.58em;
   }
 }
+
+/* Keep the intermediate homepage metadata stable, then center it when three columns no longer fit. */
+@media (min-width: 821px) and (max-width: 1050px) {
+  body[data-page="home"] .home-event-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(12px, 2vw, 20px);
+  }
+
+  body[data-page="home"] .home-meta-place {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+  }
+
+  body[data-page="home"] .home-meta-date .home-meta-label,
+  body[data-page="home"] .home-meta-date time,
+  body[data-page="home"] .home-meta-place .home-meta-label,
+  body[data-page="home"] .home-meta-place strong {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 820px) {
+  body[data-page="home"] .home-event-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  body[data-page="home"] .home-meta-date,
+  body[data-page="home"] .home-meta-place {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  body[data-page="home"] .home-meta-date > div,
+  body[data-page="home"] .home-meta-place > div {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  body[data-page="home"] .home-meta-date .home-meta-label,
+  body[data-page="home"] .home-meta-date time,
+  body[data-page="home"] .home-meta-place .home-meta-label,
+  body[data-page="home"] .home-meta-place strong {
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  body[data-page="home"] .home-header .header-inner {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  body[data-page="home"] .home-header .wordmark {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 7px;
+  }
+
+  body[data-page="home"] .home-institute-logo {
+    width: clamp(84px, 16vw, 132px);
+    max-width: none;
+  }
+
+  body[data-page="home"] .home-brand-event {
+    max-width: none;
+    font-size: clamp(12px, 1.75vw, 14px);
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .home-header .main-nav {
+    display: none;
+  }
+
+  body[data-page="home"] .home-header .header-tools {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  body[data-page="home"] .home-header .lang-btn {
+    display: inline-flex;
+    min-width: 66px;
+    padding: 8px 0 8px 5px;
+    font-size: 10px;
+  }
+
+  body[data-page="home"] .home-header .menu-btn {
+    display: none;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1050px) {
+  body[data-page="home"] .home-header {
+    height: 88px;
+  }
+
+  body[data-page="home"] .home-header .header-inner {
+    height: 88px;
+    min-height: 88px;
+    gap: clamp(8px, 1vw, 14px);
+  }
+
+  body[data-page="home"] .home-header .wordmark {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: clamp(6px, .9vw, 9px);
+  }
+
+  body[data-page="home"] .home-institute-logo {
+    width: clamp(104px, 13vw, 136px);
+    max-width: none;
+  }
+
+  body[data-page="home"] .home-brand-event {
+    flex: 0 1 auto;
+    max-width: none;
+    font-size: clamp(10px, 1.2vw, 12.5px);
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .home-header .main-nav {
+    position: static;
+    inset: auto;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0;
+    border: 0;
+    background: transparent;
+    font-size: clamp(10px, 1.15vw, 12px);
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .home-nav-desktop {
+    display: flex;
+    flex: 1 1 auto;
+    width: auto;
+    height: 60px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(8px, 1vw, 12px);
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .home-nav-desktop a {
+    color: var(--WF-600, #717D96);
+    text-align: center;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: inherit;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: .3;
+  }
+
+  body[data-page="home"] .home-nav-mobile {
+    display: none;
+  }
+
+  body[data-page="home"] .home-header .header-tools {
+    height: 60px;
+    flex: 0 0 auto;
+    margin: 0;
+    align-items: center;
+  }
+
+  body[data-page="home"] .home-header .lang-btn {
+    display: inline-flex;
+    min-width: clamp(66px, 8.5vw, 90px);
+    height: 60px;
+    padding: 8px 0;
+    font-size: clamp(11px, 1.35vw, 14px);
+  }
+
+  body[data-page="home"] .home-header .cta-small,
+  body[data-page="home"] .home-header .menu-btn {
+    display: none;
+  }
+}
+
+/* One responsive switch: desktop metadata from 821px; narrower widths keep the phone stack above. */
+@media (min-width: 821px) and (max-width: 1099px) {
+  body[data-page="home"] .home-event-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(12px, 2vw, 22px);
+  }
+
+  body[data-page="home"] .home-meta-date,
+  body[data-page="home"] .home-meta-place {
+    grid-column: auto;
+    min-width: 0;
+  }
+
+  body[data-page="home"] .home-meta-place {
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+  }
+
+  body[data-page="home"] .home-meta-date .home-meta-label,
+  body[data-page="home"] .home-meta-date time,
+  body[data-page="home"] .home-meta-place .home-meta-label,
+  body[data-page="home"] .home-meta-place strong {
+    white-space: nowrap;
+  }
+}
+
+
+/* Keep the compact desktop header centered and the desktop hero image proportional. */
+@media (min-width: 821px) and (max-width: 1050px) {
+  body[data-page="home"] .home-nav-desktop {
+    justify-content: center;
+  }
+
+  body[data-page="home"] .home-hero-inner {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    column-gap: clamp(18px, 2vw, 24px);
+  }
+
+  body[data-page="home"] .home-hero-art {
+    width: min(100%, 500px);
+  }
+}
+
+
+/* Keep language controls on the same header row and use the mobile footer layout at intermediate widths. */
+@media (min-width: 821px) and (max-width: 1050px) {
+  body[data-page="home"] .home-header .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  body[data-page="home"] .home-header .header-tools,
+  body[data-page="home"] .home-header .lang-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 1099px) {
+  body[data-page="home"] .home-site-footer {
+    padding: 28px 0 20px;
+  }
+
+  body[data-page="home"] .home-site-footer > .shell {
+    width: calc(100% - 40px);
+  }
+
+  body[data-page="home"] .home-footer-units {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding-bottom: 28px;
+  }
+
+  body[data-page="home"] .home-footer-unit {
+    gap: 8px;
+    padding: 0;
+  }
+
+  body[data-page="home"] .home-footer-unit:nth-child(n + 2) {
+    padding: 0;
+  }
+
+  body[data-page="home"] .home-footer-unit:nth-child(n + 2)::before {
+    display: none;
+  }
+
+  body[data-page="home"] .home-footer-body {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  body[data-page="home"] .home-footer-body-co {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  body[data-page="home"] .home-footer-ntut-logo {
+    width: min(190px, calc((100% - 8px) * .6));
+    max-width: min(190px, calc((100% - 8px) * .6));
+    flex: 0 1 min(190px, calc((100% - 8px) * .6));
+  }
+
+  body[data-page="home"] .home-footer-college-logo {
+    width: min(130px, calc((100% - 8px) * .4));
+    max-width: min(130px, calc((100% - 8px) * .4));
+    flex: 0 1 min(130px, calc((100% - 8px) * .4));
+  }
+
+  body[data-page="home"] .home-footer-nstc-logo {
+    width: min(200px, 100%);
+    flex-basis: min(200px, 100%);
+  }
+
+  body[data-page="home"] .home-footer-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  body[data-page="home"] .home-footer-copyright,
+  body[data-page="home"] .home-footer-contact,
+  body[data-page="home"] .home-footer-contact a {
+    color: #393939;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: .8px;
+  }
+
+  body[data-page="home"] .home-footer-mobile-break {
+    display: initial;
+  }
+}
+
+
+/* Explicit single-row desktop header: brand, navigation, language control. */
+@media (min-width: 821px) and (max-width: 1050px) {
+  body[data-page="home"] .home-header .header-inner {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 14px);
+    flex-wrap: nowrap;
+  }
+
+  body[data-page="home"] .home-header .wordmark,
+  body[data-page="home"] .home-header .main-nav,
+  body[data-page="home"] .home-header .header-tools {
+    min-width: 0;
+    margin: 0;
+  }
+
+  body[data-page="home"] .home-header .main-nav {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  body[data-page="home"] .home-nav-desktop {
+    display: flex;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    justify-content: center;
+    gap: clamp(8px, 1vw, 12px);
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .home-nav-desktop a,
+  body[data-page="home"] .home-header .lang-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  body[data-page="home"] .home-header .header-tools {
+    justify-self: end;
+    flex: 0 0 auto;
+  }
+}
+
+/* Hide the bilingual language toggle across all page and viewport variants. */
+.lang-btn {
+  display: none !important;
+}
+
+/* Keep the mobile navigation reachable after removing its language control. */
+@media (max-width: 820px) {
+  body[data-page="home"] .home-header .header-tools {
+    display: flex;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  body[data-page="home"] .home-header .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #000E5D;
+    font-size: 0;
+    line-height: 0;
+  }
+
+  body[data-page="home"] .home-header .menu-btn svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  body[data-page="home"] .home-header .main-nav.open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 12px var(--gutter) 22px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+    z-index: 31;
+  }
+
+  body[data-page="home"] .home-header .main-nav.open a {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  body[data-page="home"] .home-header .main-nav.open a:last-child {
+    border-bottom: 0;
+  }
+}

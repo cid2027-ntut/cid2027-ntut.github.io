@@ -8,10 +8,11 @@ const pages = [
 ];
 const current = document.body.dataset.page || "home";
 const navItems = current === "home"
-  ? `<span class="home-nav-desktop"><a href="#main" data-zh="最新消息" data-en="Latest News">最新消息</a><a href="program.html" data-zh="會議議程" data-en="Program">會議議程</a><a href="speakers.html" data-zh="演講者" data-en="Speakers">演講者</a><a href="call-for-papers.html" data-zh="投稿資訊" data-en="Call for Papers">投稿資訊</a></span><span class="home-nav-mobile"><a href="#theme" data-zh="會議主題" data-en="Theme">會議主題</a><a href="#tracks" data-zh="六大子題" data-en="Six Tracks">六大子題</a><a href="#contact" data-zh="聯絡方式" data-en="Contact">聯絡方式</a></span>`
+  ? `<span class="home-nav-links"><a href="#main" data-zh="最新消息" data-en="News">最新消息</a><a href="program.html" data-zh="會議議程" data-en="Program">會議議程</a><a href="speakers.html" data-zh="演講者" data-en="Keynote">演講者</a><a href="call-for-papers.html" data-zh="投稿資訊" data-en="Submission">投稿資訊</a></span>`
   : pages.map(([slug, zh, en]) => `<a href="${slug}.html" ${current === slug ? 'aria-current="page"' : ""} data-zh="${zh}" data-en="${en}">${zh}</a>`).join("");
+const languageButton = `<button class="lang-btn" id="lang-toggle" type="button" aria-label="切換語言" aria-pressed="false">${current === "home" ? "繁中" : "EN"}</button>`;
 const wordmark = current === "home"
-  ? `<a class="official-logo-link home-header-logo-link" href="https://www.cid.org.tw/" target="_blank" rel="noopener noreferrer" aria-label="中華民國設計學會官方網站"><img class="home-institute-logo" src="assets/cid-logo.png" alt="中華民國設計學會 Chinese Institute of Design"></a><span class="home-brand-divider" aria-hidden="true"></span><span class="home-brand-event" data-zh="2027 國際設計學術研討會" data-en="2027 International Design Symposium">2027 國際設計學術研討會</span>`
+  ? `<a class="official-logo-link home-header-logo-link" href="https://www.cid.org.tw/" target="_blank" rel="noopener noreferrer" aria-label="中華民國設計學會官方網站"><img class="home-institute-logo" src="assets/cid-logo.png" alt="中華民國設計學會 Chinese Institute of Design"></a><span class="home-brand-divider" aria-hidden="true"></span><span class="home-brand-event">CID 2027</span>`
   : `<span class="mark-placeholder" aria-hidden="true">LOGO</span><span>第 32 屆國際設計學術研討會<small>2027 CID INTERNATIONAL DESIGN SYMPOSIUM</small></span>`;
 const wordmarkMarkup = current === "home"
   ? `<div class="wordmark home-wordmark">${wordmark}</div>`
@@ -20,10 +21,9 @@ const header = `
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="site-header ${current === "home" ? "home-header" : ""}"><div class="shell header-inner">
     ${wordmarkMarkup}
-    <nav class="main-nav" id="main-nav" aria-label="主選單">${navItems}</nav>
+    <nav class="main-nav" id="main-nav" aria-label="主選單">${navItems}${current === "home" ? languageButton : ""}</nav>
     <div class="header-tools">
-      <button class="lang-btn" id="lang-toggle" type="button" aria-label="切換語言" aria-pressed="false">${current === "home" ? "EN / 繁中" : "繁中 / EN"}</button>
-      <a class="cta-small" href="registration.html" data-zh="報名註冊" data-en="Registration">報名註冊</a>
+      ${current === "home" ? "" : languageButton}
       <button class="menu-btn" id="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div></header>`;
@@ -50,12 +50,18 @@ const homeFooter = `
       <div class="home-footer-unit"><small class="home-footer-label" data-zh="指導單位" data-en="Supervised by">指導單位</small><div class="home-footer-body"><a class="official-logo-link home-footer-logo-link home-footer-logo-link-nstc" href="https://www.nstc.gov.tw/?l=ch" target="_blank" rel="noopener noreferrer"><img class="home-footer-nstc-logo" src="assets/nstc-logo.png" alt="國家科學及技術委員會 National Science and Technology Council"></a></div></div>
     </div>
     <div class="home-footer-meta">
-      <p class="home-footer-copyright"><span data-zh="2027© CID2027 中華民國設計學會" data-en="2027© CID2027 Chinese Institute of Design">2027© CID2027 中華民國設計學會</span> <br class="home-footer-mobile-break"> <span data-zh="第 32 屆學術研究成果研討會–" data-en="32nd Academic Research Symposium –">第 32 屆學術研究成果研討會–</span> <br class="home-footer-mobile-break"> <span data-zh="臺北科技大學設計學院" data-en="Department of Design, National Taipei University of Technology">臺北科技大學設計學院</span> <br class="home-footer-mobile-break"> <span data-zh="All Rights Reserved" data-en="All Rights Reserved">All Rights Reserved</span></p>
-      <p class="home-footer-contact"><span data-zh="聯絡方式： " data-en="Contact: ">聯絡方式： </span><a href="mailto:cid20270522@gmail.com">cid20270522@gmail.com</a></p>
+      <p class="home-footer-copyright"><span data-zh="2027© CID2027 中華民國設計學會" data-en="2027© Chinese Institute of Design 32nd International Design Symposium | TAIPEI TECH College of Design | All Rights Reserved">2027© CID2027 中華民國設計學會</span> <br class="home-footer-mobile-break"> <span data-zh="第 32 屆學術研究成果研討會–" data-en="32nd Academic Research Symposium –">第 32 屆學術研究成果研討會–</span> <br class="home-footer-mobile-break"> <span data-zh="臺北科技大學設計學院" data-en="Department of Design, National Taipei University of Technology">臺北科技大學設計學院</span> <br class="home-footer-mobile-break"> <span data-zh="All Rights Reserved" data-en="All Rights Reserved">All Rights Reserved</span></p>
+      <p class="home-footer-contact"><span data-zh="聯絡方式： " data-en="Contact us： ">聯絡方式： </span><a href="mailto:cid20270522@gmail.com">cid20270522@gmail.com</a></p>
     </div>
   </div></footer>`;
 document.querySelector("#site-header").innerHTML = header;
 document.querySelector("#site-footer").innerHTML = current === "home" ? homeFooter : globalFooter;
+if (current === "home") {
+  document.body.classList.add("english");
+  document.documentElement.lang = "en";
+  document.querySelectorAll("[data-zh][data-en]").forEach((el) => { el.textContent = el.dataset.en; });
+  document.querySelectorAll(".lang-btn").forEach((button) => button.setAttribute("aria-pressed", "true"));
+}
 const linkIsAvailable = (link) => {
   const href = link.getAttribute("href")?.trim() || "";
   return /^mailto:/i.test(href)
@@ -66,6 +72,13 @@ const linkIsAvailable = (link) => {
     || /^(?:\.\/)?index\.html(?:[?#].*)?$/i.test(href);
 };
 document.querySelectorAll("a[href]").forEach((link) => {
+  if (current === "home" && link.closest("#main-nav")) {
+    link.removeAttribute("href");
+    link.setAttribute("aria-disabled", "true");
+    link.setAttribute("tabindex", "-1");
+    link.classList.add("link-disabled");
+    return;
+  }
   if (linkIsAvailable(link)) return;
   link.dataset.disabledHref = link.getAttribute("href");
   link.removeAttribute("href");
@@ -106,11 +119,16 @@ document.querySelectorAll("#main-nav a").forEach((link) => link.addEventListener
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "開啟選單");
 }));
-document.querySelector("#lang-toggle").addEventListener("click", (event) => {
-  const active = document.body.classList.toggle("english");
-  event.currentTarget.setAttribute("aria-pressed", String(active));
+document.querySelectorAll(".lang-btn").forEach((button) => button.addEventListener("click", () => {
+  const active = !document.body.classList.contains("english");
+  document.body.classList.toggle("english", active);
+  document.documentElement.lang = active ? "en" : "zh-Hant";
+  document.querySelectorAll(".lang-btn").forEach((toggle) => {
+    toggle.setAttribute("aria-pressed", String(active));
+    toggle.textContent = active ? "繁中" : "EN";
+  });
   document.querySelectorAll("[data-zh][data-en]").forEach((el) => {
     el.textContent = active ? el.dataset.en : el.dataset.zh;
   });
   showToast(active ? "English preview; some prototype labels may remain in Chinese." : "已切換為繁體中文預覽。英文資料依新內容整理。");
-});
+}));

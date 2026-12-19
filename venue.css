@@ -1,0 +1,379 @@
+.venue-page {
+  padding-bottom: 72px;
+  color: #202b68;
+}
+
+.venue-section {
+  padding: clamp(48px, 6vw, 76px) 0;
+}
+
+.venue-section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 28px;
+  color: #202b68;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+
+.venue-section-title::after {
+  content: "";
+  display: block;
+  width: min(341px, 100%);
+  height: 3px;
+  flex: none;
+  background: linear-gradient(90deg, #5979B6 0%, #A77CF0 50%, #F5C3B5 100%);
+}
+
+.venue-transport-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 52px);
+}
+
+.venue-transport-copy {
+  min-width: 0;
+}
+
+.venue-address-card {
+  margin-bottom: 17px;
+  padding: 19px 22px;
+  border-left: 4px solid #777CB8;
+  background: #f8f6fc;
+}
+
+.venue-address-card h3 {
+  margin: 0 0 5px;
+  color: #202b68;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.venue-address-card p {
+  margin: 0;
+  color: #454f80;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.venue-route-list {
+  display: grid;
+  gap: 0;
+}
+
+.venue-route-item {
+  min-width: 0;
+  padding: 15px 0 16px;
+  border-bottom: 1px solid #e3e0ef;
+}
+
+.venue-route-item:last-child {
+  border-bottom: 0;
+}
+
+.venue-route-item h3 {
+  margin: 0 0 6px;
+  color: #5979B6;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.venue-route-item p {
+  margin: 0;
+  color: #353f75;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.venue-route-item p + p {
+  margin-top: 7px;
+}
+
+.venue-route-item strong {
+  color: #202b68;
+  font-weight: 700;
+}
+
+.venue-map-figure,
+.venue-photo-figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #e3e0ef;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.venue-map-image-frame {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1.58 / 1;
+  place-items: center;
+  overflow: hidden;
+  background: #fbfaff;
+}
+
+.venue-language-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.venue-language-image-en {
+  display: none;
+}
+
+.english .venue-language-image-zh {
+  display: none;
+}
+
+.english .venue-language-image-en {
+  display: block;
+}
+
+.venue-map-figure figcaption,
+.venue-photo-figure figcaption {
+  padding: 10px 13px 12px;
+  color: #545d88;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.venue-section-intro {
+  max-width: 900px;
+  margin: -5px 0 28px;
+  color: #353f75;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.venue-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  align-items: stretch;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.venue-photo-stack {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.venue-photo-figure {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.venue-photo-slot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex: 1 1 auto;
+  object-fit: cover;
+  background: #eeeaf6;
+}
+
+.venue-photo-figure figcaption {
+  flex: 0 0 auto;
+}
+
+.venue-campus-map {
+  display: flex;
+  flex-direction: column;
+}
+
+.venue-campus-map .venue-map-image-frame {
+  flex: 1 1 auto;
+  min-height: 250px;
+  aspect-ratio: 1.58 / 1;
+}
+
+.venue-event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.venue-event-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3e0ef;
+  background: #fff;
+}
+
+.venue-event-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #eeeaf6;
+}
+
+.venue-event-copy {
+  position: relative;
+  min-height: 132px;
+  padding: 19px 20px 21px;
+}
+
+.venue-event-index {
+  color: #777CB8;
+  font: 600 11px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: .1em;
+}
+
+.venue-event-copy h3 {
+  margin: 7px 0 6px;
+  color: #202b68;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.venue-event-copy p {
+  margin: 0;
+  color: #545d88;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .venue-transport-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .venue-surrounding-map {
+    width: 100%;
+  }
+
+  .venue-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .venue-photo-stack {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .venue-campus-map .venue-map-image-frame {
+    min-height: 0;
+  }
+
+  .venue-event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .venue-page {
+    padding-bottom: 48px;
+  }
+
+  .venue-section {
+    padding: 38px 0;
+  }
+
+  .venue-section-title {
+    align-items: center;
+    width: 100%;
+    margin-bottom: 21px;
+    text-align: center;
+  }
+
+  .venue-section-title::after {
+    width: 100%;
+    height: 2px;
+  }
+
+  .venue-address-card {
+    padding: 16px 17px;
+  }
+
+  .venue-route-item {
+    padding: 13px 0 14px;
+  }
+
+  .venue-route-item p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .venue-map-image-frame {
+    aspect-ratio: 1.28 / 1;
+  }
+
+  .venue-photo-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .venue-photo-slot,
+  .venue-event-image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .venue-campus-map .venue-map-image-frame {
+    aspect-ratio: 1.28 / 1;
+  }
+
+  .venue-event-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .venue-event-copy {
+    min-height: 0;
+    padding: 17px 18px 19px;
+  }
+}
+
+.venue-surrounding-map {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.venue-google-map-frame {
+  width: 100%;
+  min-height: 360px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #f8f6fc;
+}
+
+.venue-google-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .venue-google-map-frame {
+    height: 300px;
+    min-height: 300px;
+    aspect-ratio: auto;
+  }
+
+  .venue-google-map {
+    height: 300px;
+    min-height: 300px;
+  }
+}

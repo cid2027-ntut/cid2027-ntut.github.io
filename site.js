@@ -8,20 +8,19 @@ const pages = [
 ];
 const current = document.body.dataset.page || "home";
 const navItems = current === "home"
-  ? `<span class="home-nav-links"><a href="#main" data-zh="最新消息" data-en="News">最新消息</a><a href="program.html" data-zh="會議議程" data-en="Program">會議議程</a><a href="speakers.html" data-zh="演講者" data-en="Keynote">演講者</a><a href="call-for-papers.html" data-zh="投稿資訊" data-en="Submission">投稿資訊</a></span>`
+  ? `<span class="home-nav-links"><a href="news.html" data-zh="最新消息" data-en="News">最新消息</a><a href="program.html" data-zh="大會議程" data-en="Program">大會議程</a><a href="speakers.html" data-zh="主題演講" data-en="Keynote">主題演講</a><a href="call-for-papers.html" data-zh="報名與投稿須知" data-en="Submission">報名與投稿須知</a></span>`
   : pages.map(([slug, zh, en]) => `<a href="${slug}.html" ${current === slug ? 'aria-current="page"' : ""} data-zh="${zh}" data-en="${en}">${zh}</a>`).join("");
 const languageButton = `<button class="lang-btn" id="lang-toggle" type="button" aria-label="切換語言" aria-pressed="false">${current === "home" ? "繁中" : "EN"}</button>`;
-const wordmark = current === "home"
-  ? `<a class="official-logo-link home-header-logo-link" href="https://www.cid.org.tw/" target="_blank" rel="noopener noreferrer" aria-label="中華民國設計學會官方網站"><img class="home-institute-logo" src="assets/cid-logo.png" alt="中華民國設計學會 Chinese Institute of Design"></a><span class="home-brand-divider" aria-hidden="true"></span><span class="home-brand-event">CID 2027</span>`
-  : `<span class="mark-placeholder" aria-hidden="true">LOGO</span><span>第 32 屆國際設計學術研討會<small>2027 CID INTERNATIONAL DESIGN SYMPOSIUM</small></span>`;
-const wordmarkMarkup = current === "home"
-  ? `<div class="wordmark home-wordmark">${wordmark}</div>`
-  : `<a class="wordmark" href="index.html" aria-label="返回首頁">${wordmark}</a>`;
+const homeSubmitButton = current === "home"
+  ? `<a class="home-submit-cta" href="call-for-papers.html" data-zh="我要投稿" data-en="Submit">我要投稿</a>`
+  : "";
+const wordmark = `<a class="wordmark header-brand-link${current === "home" ? " home-wordmark home-header-logo-link" : ""}" href="index.html" aria-label="CID2027 大會首頁"><img class="header-event-logo${current === "home" ? " home-institute-logo" : ""}" src="assets/cid2027-mark.png" alt="CID2027 大會 Logo"><span class="header-brand-divider home-brand-divider" aria-hidden="true"></span><span class="header-brand-event home-brand-event">CID2027</span></a>`;
+const wordmarkMarkup = wordmark;
 const header = `
   <a class="skip-link" href="#main">跳至主要內容</a>
   <header class="site-header ${current === "home" ? "home-header" : ""}"><div class="shell header-inner">
     ${wordmarkMarkup}
-    <nav class="main-nav" id="main-nav" aria-label="主選單">${navItems}${current === "home" ? languageButton : ""}</nav>
+    <nav class="main-nav" id="main-nav" aria-label="主選單">${navItems}${current === "home" ? languageButton + homeSubmitButton : ""}</nav>
     <div class="header-tools">
       ${current === "home" ? "" : languageButton}
       <button class="menu-btn" id="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -56,29 +55,40 @@ const homeFooter = `
   </div></footer>`;
 document.querySelector("#site-header").innerHTML = header;
 document.querySelector("#site-footer").innerHTML = current === "home" ? homeFooter : globalFooter;
-if (current === "home") {
-  document.body.classList.add("english");
-  document.documentElement.lang = "en";
-  document.querySelectorAll("[data-zh][data-en]").forEach((el) => { el.textContent = el.dataset.en; });
-  document.querySelectorAll(".lang-btn").forEach((button) => button.setAttribute("aria-pressed", "true"));
+const languageKey = "cid2027_lang";
+let activeLanguage = window.CID2027_INITIAL_LANG || (current === "home" ? "en" : "zh");
+function applyLanguage(language) {
+  activeLanguage = language === "en" ? "en" : "zh";
+  const isEnglish = activeLanguage === "en";
+  document.body.classList.toggle("english", isEnglish);
+  document.documentElement.lang = isEnglish ? "en" : "zh-Hant";
+  document.querySelectorAll(".lang-btn").forEach((button) => {
+    button.setAttribute("aria-pressed", String(isEnglish));
+    button.textContent = isEnglish ? "繁中" : "EN";
+  });
+  document.querySelectorAll("[data-zh][data-en]").forEach((el) => {
+    el.textContent = isEnglish ? el.dataset.en : el.dataset.zh;
+  });
+}
+applyLanguage(activeLanguage);
+if (document.documentElement.dataset.cidLangPending) {
+  delete document.documentElement.dataset.cidLangPending;
+  document.documentElement.style.visibility = "";
 }
 const linkIsAvailable = (link) => {
   const href = link.getAttribute("href")?.trim() || "";
   return /^mailto:/i.test(href)
+    || link.classList.contains("home-submit-cta")
     || link.classList.contains("official-logo-link")
     || link.classList.contains("skip-link")
+    || (link.closest(".news-page, .news-detail-page") && /^(?:\.\/)?(?:news\.html|news-detail\.html|call-for-papers\.html)(?:[?#].*)?$/i.test(href))
+    || (link.closest(".news-detail-body") && /^(?:https?:\/\/|mailto:|tel:)/i.test(href))
     || /^#[A-Za-z][\w:.-]*$/.test(href)
     || href === "/"
     || /^(?:\.\/)?index\.html(?:[?#].*)?$/i.test(href);
 };
 document.querySelectorAll("a[href]").forEach((link) => {
-  if (current === "home" && link.closest("#main-nav")) {
-    link.removeAttribute("href");
-    link.setAttribute("aria-disabled", "true");
-    link.setAttribute("tabindex", "-1");
-    link.classList.add("link-disabled");
-    return;
-  }
+  if (current === "home" && link.closest("#main-nav")) return;
   if (linkIsAvailable(link)) return;
   link.dataset.disabledHref = link.getAttribute("href");
   link.removeAttribute("href");
@@ -120,15 +130,9 @@ document.querySelectorAll("#main-nav a").forEach((link) => link.addEventListener
   menuButton.setAttribute("aria-label", "開啟選單");
 }));
 document.querySelectorAll(".lang-btn").forEach((button) => button.addEventListener("click", () => {
-  const active = !document.body.classList.contains("english");
-  document.body.classList.toggle("english", active);
-  document.documentElement.lang = active ? "en" : "zh-Hant";
-  document.querySelectorAll(".lang-btn").forEach((toggle) => {
-    toggle.setAttribute("aria-pressed", String(active));
-    toggle.textContent = active ? "繁中" : "EN";
-  });
-  document.querySelectorAll("[data-zh][data-en]").forEach((el) => {
-    el.textContent = active ? el.dataset.en : el.dataset.zh;
-  });
+  const nextLanguage = activeLanguage === "en" ? "zh" : "en";
+  try { window.localStorage.setItem(languageKey, nextLanguage); } catch (_) {}
+  applyLanguage(nextLanguage);
+  const active = nextLanguage === "en";
   showToast(active ? "English preview; some prototype labels may remain in Chinese." : "已切換為繁體中文預覽。英文資料依新內容整理。");
 }));

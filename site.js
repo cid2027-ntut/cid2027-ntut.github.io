@@ -81,6 +81,7 @@ const linkIsAvailable = (link) => {
     || link.classList.contains("home-submit-cta")
     || link.classList.contains("official-logo-link")
     || link.classList.contains("skip-link")
+    || link.closest(".home-guide-cards-grid")
     || (link.closest(".news-page, .news-detail-page") && /^(?:\.\/)?(?:news\.html|news-detail\.html|call-for-papers\.html)(?:[?#].*)?$/i.test(href))
     || (link.closest(".news-detail-body") && /^(?:https?:\/\/|mailto:|tel:)/i.test(href))
     || /^#[A-Za-z][\w:.-]*$/.test(href)

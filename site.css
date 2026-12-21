@@ -3746,3 +3746,255 @@ body .site-header .header-brand-link .header-event-logo {
   object-fit: contain;
   flex-shrink: 0;
 }
+
+
+/* Homepage guide cards: appended styles only */
+.home-guide-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+.home-guide-card {
+  display: flex;
+  min-width: 0;
+  min-height: 156px;
+  padding: 20px 32px;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  color: #393939;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.home-guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 14, 93, .12);
+}
+.home-guide-card:focus-visible {
+  outline: 3px solid #000E5D;
+  outline-offset: 3px;
+}
+.home-guide-card--featured {
+  border-color: transparent;
+  background: linear-gradient(90deg, hsl(235.3846deg 31.401% 77%) 0%, #777CB8 100%);
+  color: #FFF;
+}
+.home-guide-card--soft {
+  border-color: #A69BCF;
+  background: #EBE9F1;
+}
+.home-guide-card--soft:hover {
+  border-color: #777CB8;
+}
+.home-guide-card-copy {
+  min-width: 0;
+}
+.home-guide-card-title {
+  margin: 0;
+  color: inherit;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  letter-spacing: 1.2px;
+  overflow-wrap: anywhere;
+}
+.home-guide-card-subtitle {
+  margin: 4px 0 0;
+  color: inherit;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  letter-spacing: .8px;
+  overflow-wrap: anywhere;
+}
+.home-guide-card-action {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 12px;
+  color: #777CB8;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+  letter-spacing: .8px;
+  text-align: right;
+}
+.home-guide-card-action--arrow {
+  color: #FFF;
+  font-size: 24px;
+  line-height: 1;
+}
+@media (max-width: 900px) {
+  .home-guide-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .home-guide-cards-grid {
+    padding-inline: 18px;
+  }
+  .home-guide-card {
+    padding: 20px;
+  }
+}
+
+/* Homepage guide cards: icon and alignment refinements */
+.home-guide-cards-grid {
+  gap: 32px;
+  padding-inline: 0;
+}
+.home-guide-card-action svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+}
+@media (max-width: 900px) {
+  .home-guide-cards-grid {
+    gap: 16px;
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .home-guide-cards-grid {
+    padding-inline: 18px;
+  }
+}
+
+
+/* Homepage guide cards: 36px arrow and English title refinements */
+.home-guide-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.home-guide-card-action > span:first-child {
+  min-width: 0;
+}
+.home-guide-card-action svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  flex-shrink: 0;
+}
+body.english .home-guide-card-title {
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: .4px;
+}
+@media (min-width: 901px) and (max-width: 1099px) {
+  body.english .home-guide-card-title {
+    font-size: 18px;
+    letter-spacing: .2px;
+  }
+  body.english .home-guide-card:nth-child(3) .home-guide-card-title {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1100px) {
+  body.english .home-guide-card:nth-child(3) .home-guide-card-title {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 480px) {
+  body.english .home-guide-card-title {
+    font-size: 18px;
+    letter-spacing: .3px;
+  }
+}
+
+
+/* Global content-to-footer spacing and announcement-row interaction */
+main {
+  padding-bottom: 132px !important;
+  box-sizing: border-box;
+}
+main > :last-child {
+  margin-bottom: 0 !important;
+}
+#site-footer {
+  margin-top: 0 !important;
+}
+#home-news-list > .home-news-row,
+#news-list > .news-row {
+  position: relative;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+#home-news-list > .home-news-row:hover,
+#news-list > .news-row:hover {
+  z-index: 1;
+  transform: translateY(-2px);
+  background-color: #F8F7FB;
+  box-shadow: 0 5px 16px rgba(60, 53, 104, .10);
+}
+#home-news-list > .home-news-row:focus-visible,
+#news-list > .news-row:focus-visible {
+  z-index: 1;
+  outline: 2px solid #777CB8;
+  outline-offset: 3px;
+}
+#home-news-list > .home-news-row .news-arrow,
+#news-list > .news-row .news-arrow {
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+#home-news-list > .home-news-row:hover .news-arrow,
+#news-list > .news-row:hover .news-arrow {
+  transform: translateX(4px);
+  border-color: #D5CCE9;
+  background-color: #D5CCE9;
+  color: #777CB8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home-news-list > .home-news-row,
+  #news-list > .news-row,
+  #home-news-list > .home-news-row .news-arrow,
+  #news-list > .news-row .news-arrow {
+    transition: none;
+  }
+  #home-news-list > .home-news-row:hover,
+  #news-list > .news-row:hover,
+  #home-news-list > .home-news-row:hover .news-arrow,
+  #news-list > .news-row:hover .news-arrow {
+    transform: none;
+  }
+}
+
+/* Let the detail page size to its content so its footer gap stays exactly 132px. */
+main.news-detail-page {
+  min-height: 0 !important;
+}
+
+
+/* Homepage rhythm: 64px between News, Theme, Tracks, guide cards, and Contact. */
+body[data-page="home"] #main > #home-news,
+body[data-page="home"] #main > #theme,
+body[data-page="home"] #main > #tracks,
+body[data-page="home"] #main > .home-guide-cards-grid {
+  margin-top: 0 !important;
+  margin-bottom: 64px !important;
+}
+body[data-page="home"] #main > #contact {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}

@@ -7,22 +7,23 @@ const pages = [
   ["registration", "報名註冊", "Registration"]
 ];
 const current = document.body.dataset.page || "home";
-const navItems = current === "home"
-  ? `<span class="home-nav-links"><a href="news.html" data-zh="最新消息" data-en="News">最新消息</a><a href="program.html" data-zh="大會議程" data-en="Program">大會議程</a><a href="speakers.html" data-zh="主題演講" data-en="Keynote">主題演講</a><a href="call-for-papers.html" data-zh="報名與投稿須知" data-en="Submission">報名與投稿須知</a></span>`
+const isModernShell = current === "home" || current === "call-for-papers";
+const navItems = isModernShell
+  ? `<span class="home-nav-links"><a href="news.html" data-zh="最新消息" data-en="News">最新消息</a><a href="program.html" data-zh="大會議程" data-en="Program">大會議程</a><a href="speakers.html" data-zh="主題演講" data-en="Keynote">主題演講</a><a href="call-for-papers.html" ${current === "call-for-papers" ? 'aria-current="page"' : ""} data-zh="報名與投稿須知" data-en="Submission">報名與投稿須知</a></span>`
   : pages.map(([slug, zh, en]) => `<a href="${slug}.html" ${current === slug ? 'aria-current="page"' : ""} data-zh="${zh}" data-en="${en}">${zh}</a>`).join("");
 const languageButton = `<button class="lang-btn" id="lang-toggle" type="button" aria-label="切換語言" aria-pressed="false">${current === "home" ? "繁中" : "EN"}</button>`;
-const homeSubmitButton = current === "home"
+const homeSubmitButton = isModernShell
   ? `<a class="home-submit-cta" href="call-for-papers.html" data-zh="我要投稿" data-en="Submit">我要投稿</a>`
   : "";
-const wordmark = `<a class="wordmark header-brand-link${current === "home" ? " home-wordmark home-header-logo-link" : ""}" href="index.html" aria-label="CID2027 大會首頁"><img class="header-event-logo${current === "home" ? " home-institute-logo" : ""}" src="assets/cid2027-mark.png" alt="CID2027 大會 Logo"><span class="header-brand-divider home-brand-divider" aria-hidden="true"></span><span class="header-brand-event home-brand-event">CID2027</span></a>`;
+const wordmark = `<a class="wordmark header-brand-link${isModernShell ? " home-wordmark home-header-logo-link" : ""}" href="index.html" aria-label="CID2027 大會首頁"><img class="header-event-logo${isModernShell ? " home-institute-logo" : ""}" src="assets/cid2027-mark.png" alt="CID2027 大會 Logo"><span class="header-brand-divider home-brand-divider" aria-hidden="true"></span><span class="header-brand-event home-brand-event">CID2027</span></a>`;
 const wordmarkMarkup = wordmark;
 const header = `
   <a class="skip-link" href="#main">跳至主要內容</a>
-  <header class="site-header ${current === "home" ? "home-header" : ""}"><div class="shell header-inner">
+  <header class="site-header ${isModernShell ? "home-header" : ""}"><div class="shell header-inner">
     ${wordmarkMarkup}
-    <nav class="main-nav" id="main-nav" aria-label="主選單">${navItems}${current === "home" ? languageButton + homeSubmitButton : ""}</nav>
+    <nav class="main-nav" id="main-nav" aria-label="主選單">${navItems}${isModernShell ? languageButton + homeSubmitButton : ""}</nav>
     <div class="header-tools">
-      ${current === "home" ? "" : languageButton}
+      ${isModernShell ? "" : languageButton}
       <button class="menu-btn" id="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div></header>`;
@@ -54,7 +55,7 @@ const homeFooter = `
     </div>
   </div></footer>`;
 document.querySelector("#site-header").innerHTML = header;
-document.querySelector("#site-footer").innerHTML = current === "home" ? homeFooter : globalFooter;
+document.querySelector("#site-footer").innerHTML = isModernShell ? homeFooter : globalFooter;
 const languageKey = "cid2027_lang";
 let activeLanguage = window.CID2027_INITIAL_LANG || (current === "home" ? "en" : "zh");
 function applyLanguage(language) {
@@ -84,12 +85,13 @@ const linkIsAvailable = (link) => {
     || link.closest(".home-guide-cards-grid")
     || (link.closest(".news-page, .news-detail-page") && /^(?:\.\/)?(?:news\.html|news-detail\.html|call-for-papers\.html)(?:[?#].*)?$/i.test(href))
     || (link.closest(".news-detail-body") && /^(?:https?:\/\/|mailto:|tel:)/i.test(href))
+    || (link.closest(".submission-page") && link.classList.contains("submission-external-link") && /^https:\/\/www\.cid\.org\.tw\/?$/i.test(href))
     || /^#[A-Za-z][\w:.-]*$/.test(href)
     || href === "/"
     || /^(?:\.\/)?index\.html(?:[?#].*)?$/i.test(href);
 };
 document.querySelectorAll("a[href]").forEach((link) => {
-  if (current === "home" && link.closest("#main-nav")) return;
+  if (isModernShell && link.closest("#main-nav")) return;
   if (linkIsAvailable(link)) return;
   link.dataset.disabledHref = link.getAttribute("href");
   link.removeAttribute("href");

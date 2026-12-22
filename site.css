@@ -3998,3 +3998,2004 @@ body[data-page="home"] #main > #contact {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
+
+/* Submission / registration page */
+#main.submission-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 24px 0;
+  color: #393939;
+}
+#main.submission-page *,
+#main.submission-page *::before,
+#main.submission-page *::after { box-sizing: border-box; }
+#main.submission-page .submission-hero {
+  margin: 0 auto 56px;
+  text-align: center;
+}
+#main.submission-page .submission-hero-inner {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+#main.submission-page .submission-eyebrow {
+  width: 68px;
+  height: 4px;
+  margin: 0 auto 18px;
+  border-radius: 4px;
+  background: linear-gradient(91deg, #777CB8 -1.63%, #F5C3B5 96.74%);
+}
+#main.submission-page .submission-hero h1 {
+  margin: 0;
+  color: #000E5D;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 1.4px;
+}
+#main.submission-page .submission-hero-intro {
+  max-width: 760px;
+  margin: 14px auto 0;
+  color: #555;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: .4px;
+}
+#main.submission-page .submission-deadline-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 18px;
+  padding: 9px 16px;
+  border: 1px solid #D5CCE9;
+  border-radius: 999px;
+  background: #F8F7FA;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#main.submission-page .submission-deadline-chip time {
+  color: #000E5D;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+#main.submission-page .submission-content {
+  display: grid;
+  gap: 48px;
+  width: 100%;
+  margin: 0 auto;
+}
+#main.submission-page .submission-panel {
+  min-width: 0;
+  padding: 32px;
+  border: 1px solid #E7E4ED;
+  border-radius: 12px;
+  background: #FFF;
+  box-shadow: 0 8px 28px rgba(20, 25, 70, .045);
+}
+#main.submission-page .submission-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+#main.submission-page .submission-section-heading h2 {
+  margin: 2px 0 0;
+  color: #000E5D;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 1px;
+}
+#main.submission-page .submission-section-heading > p {
+  max-width: 580px;
+  margin: 0;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.75;
+}
+#main.submission-page .submission-kicker {
+  margin: 0;
+  color: #777CB8;
+  font: 700 12px/1.5 Arial, sans-serif;
+  letter-spacing: 1.5px;
+}
+#main.submission-page .submission-step-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#main.submission-page .submission-step-card {
+  min-width: 0;
+  min-height: 150px;
+  padding: 22px 18px;
+  border: 1px solid #DDD8E9;
+  border-radius: 10px;
+  background: #F8F7FA;
+}
+#main.submission-page .submission-step-number {
+  display: block;
+  margin-bottom: 16px;
+  color: #777CB8;
+  font: 700 14px/1 Arial, sans-serif;
+  letter-spacing: .8px;
+}
+#main.submission-page .submission-step-card h3 {
+  margin: 0;
+  color: #393939;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .4px;
+  overflow-wrap: anywhere;
+}
+#main.submission-page .submission-step-card p {
+  margin: 10px 0 0;
+  color: #595959;
+  font-size: 14px;
+  line-height: 1.75;
+  letter-spacing: .2px;
+}
+#main.submission-page .submission-guideline-grid,
+#main.submission-page .submission-presentation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+#main.submission-page .submission-guideline-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #E5E1EC;
+  border-radius: 10px;
+  background: #FCFBFD;
+}
+#main.submission-page .submission-guideline-card h3,
+#main.submission-page .submission-registration-info h3,
+#main.submission-page .submission-presentation-card h3 {
+  margin: 0 0 14px;
+  color: #393939;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .5px;
+}
+#main.submission-page .submission-guideline-card ol,
+#main.submission-page .submission-registration-info ol,
+#main.submission-page .submission-presentation-notes { margin: 0; padding-left: 1.5em; }
+#main.submission-page .submission-guideline-card li,
+#main.submission-page .submission-registration-info li,
+#main.submission-page .submission-presentation-notes li {
+  padding-left: .25em;
+  color: #4A4A4A;
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: .25px;
+}
+#main.submission-page .submission-guideline-card li + li,
+#main.submission-page .submission-registration-info li + li,
+#main.submission-page .submission-presentation-notes li + li { margin-top: 7px; }
+#main.submission-page .submission-link-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+#main.submission-page .submission-button,
+#main.submission-page .submission-download {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 1px solid #777CB8;
+  border-radius: 7px;
+  background: #777CB8;
+  color: #FFF;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#main.submission-page .submission-button:disabled { cursor: not-allowed; opacity: .58; }
+#main.submission-page .submission-button-primary:not(:disabled):hover,
+#main.submission-page .submission-download[href]:not([aria-disabled="true"]):hover {
+  transform: translateY(-2px);
+  background: #6268A8;
+  box-shadow: 0 5px 14px rgba(50, 55, 120, .18);
+}
+#main.submission-page .submission-download {
+  justify-content: flex-start;
+  color: #55598E;
+  border-color: #D5CCE9;
+  background: #F4F2F8;
+}
+#main.submission-page .submission-download small { color: inherit; font-size: 11px; font-weight: 500; }
+#main.submission-page .submission-download[aria-disabled="true"] { cursor: not-allowed; opacity: .62; }
+#main.submission-page .submission-external-link {
+  color: #6268A8;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+#main.submission-page .submission-pending-note { margin: 12px 0 0; color: #777; font-size: 13px; line-height: 1.6; }
+#main.submission-page .submission-fees-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 32px;
+}
+#main.submission-page .submission-registration-info { min-width: 0; }
+#main.submission-page .submission-fee-table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid #E1DDE9;
+  border-radius: 9px;
+  -webkit-overflow-scrolling: touch;
+}
+#main.submission-page .submission-fee-table { width: 100%; min-width: 390px; border-collapse: collapse; color: #393939; text-align: left; }
+#main.submission-page .submission-fee-table th,
+#main.submission-page .submission-fee-table td { padding: 16px 18px; border-bottom: 1px solid #E9E6EE; font-size: 15px; line-height: 1.55; }
+#main.submission-page .submission-fee-table thead th { background: #F0EEF5; color: #000E5D; font-weight: 700; }
+#main.submission-page .submission-fee-table tbody th { font-weight: 600; }
+#main.submission-page .submission-fee-table tbody tr:last-child th,
+#main.submission-page .submission-fee-table tbody tr:last-child td { border-bottom: 0; }
+#main.submission-page .submission-fee-table td strong { white-space: nowrap; color: #000E5D; }
+#main.submission-page .submission-presentation-notes { margin-bottom: 24px; }
+#main.submission-page .submission-presentation-grid { gap: 18px; }
+#main.submission-page .submission-presentation-card {
+  display: flex;
+  min-width: 0;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid #E5E1EC;
+  border-radius: 10px;
+  background: #FCFBFD;
+}
+#main.submission-page .submission-presentation-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #EBE9F1;
+  color: #777CB8;
+  font: 700 13px/1 Arial, sans-serif;
+}
+#main.submission-page .submission-presentation-card h3 { margin-bottom: 8px; }
+#main.submission-page .submission-presentation-card p { margin: 0; color: #555; font-size: 14px; line-height: 1.8; }
+#main.submission-page :focus-visible { outline: 3px solid #777CB8; outline-offset: 3px; }
+@media (max-width: 1000px) {
+  #main.submission-page .submission-step-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #main.submission-page { padding: 48px 20px 0; }
+  #main.submission-page .submission-panel { padding: 26px 22px; }
+  #main.submission-page .submission-section-heading { display: block; }
+  #main.submission-page .submission-section-heading > p { margin-top: 10px; }
+  #main.submission-page .submission-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main.submission-page .submission-fees-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 560px) {
+  #main.submission-page { padding: 36px 16px 0; }
+  #main.submission-page .submission-hero { margin-bottom: 36px; }
+  #main.submission-page .submission-hero h1 { font-size: 28px; letter-spacing: .8px; }
+  #main.submission-page .submission-hero-intro { font-size: 14px; }
+  #main.submission-page .submission-content { gap: 28px; }
+  #main.submission-page .submission-panel { padding: 22px 18px; }
+  #main.submission-page .submission-section-heading h2 { font-size: 22px; }
+  #main.submission-page .submission-step-grid,
+  #main.submission-page .submission-guideline-grid,
+  #main.submission-page .submission-presentation-grid { grid-template-columns: minmax(0, 1fr); }
+  #main.submission-page .submission-step-card { min-height: 0; padding: 18px; }
+  #main.submission-page .submission-step-number { margin-bottom: 10px; }
+  #main.submission-page .submission-guideline-card { padding: 20px 18px; }
+  #main.submission-page .submission-presentation-card { gap: 13px; padding: 18px 16px; }
+  #main.submission-page .submission-link-row { align-items: stretch; flex-direction: column; }
+  #main.submission-page .submission-button,
+  #main.submission-page .submission-download { width: 100%; }
+}
+
+/* Center the submission page title across its hero content width. */
+#main.submission-page .submission-hero h1 {
+  width: 100%;
+  text-align: center;
+}
+#main.submission-page .submission-hero h1 { max-width: none !important; }
+
+
+/* CFP modern shell aliases: mirror homepage header and footer styles. */
+body[data-page="call-for-papers"] .home-site-footer {
+padding:34px 0 15px;background:#f5f4f9;color:var(--home-ink)
+}
+body[data-page="call-for-papers"] .home-footer-units {
+display:grid;grid-template-columns:1fr 1.25fr 1.1fr;gap:20px;align-items:center;padding-bottom:24px
+}
+body[data-page="call-for-papers"] .home-footer-unit {
+display:flex;align-items:center;gap:10px;min-width:0
+}
+body[data-page="call-for-papers"] .home-footer-mark {
+display:grid;place-items:center;width:42px;height:38px;flex:0 0 42px;border:1px dashed #9e9abc;color:#62668f;text-align:center;font:500 8px/1.35 var(--mono)
+}
+body[data-page="call-for-papers"] .home-footer-unit small,
+body[data-page="call-for-papers"] .home-footer-unit strong,
+body[data-page="call-for-papers"] .home-footer-unit div>span {
+display:block
+}
+body[data-page="call-for-papers"] .home-footer-unit small {
+font-size:11px;color:#656981;margin-bottom:3px
+}
+body[data-page="call-for-papers"] .home-footer-unit strong {
+font-size:13px;line-height:1.5;color:#252f69
+}
+body[data-page="call-for-papers"] .home-footer-unit div>span {
+font-size:10px;line-height:1.45;color:#626887
+}
+body[data-page="call-for-papers"] .home-footer-links {
+display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:15px 0;border-top:1px solid #dedce9;border-bottom:1px solid #dedce9;font-size:12px
+}
+body[data-page="call-for-papers"] .home-footer-links a:hover {
+color:var(--home-blue);text-decoration:underline;text-underline-offset:3px
+}
+body[data-page="call-for-papers"] .home-footer-bottom {
+display:flex;justify-content:space-between;gap:16px;padding-top:13px;color:#676b80;font:400 10px/1.6 var(--mono)
+}
+@media(max-width:820px) {
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr 1.2fr 1.1fr;gap:10px
+}
+body[data-page="call-for-papers"] .home-footer-unit {
+align-items:flex-start
+}
+body[data-page="call-for-papers"] .home-footer-mark {
+width:34px;flex-basis:34px
+}
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-site-footer {
+padding-top:26px
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr;gap:0;padding-bottom:14px
+}
+body[data-page="call-for-papers"] .home-footer-unit {
+align-items:center;padding:11px 0;border-bottom:1px solid #dedce9
+}
+body[data-page="call-for-papers"] .home-footer-unit:last-child {
+border-bottom:0
+}
+body[data-page="call-for-papers"] .home-footer-mark {
+width:39px;height:36px;flex-basis:39px
+}
+body[data-page="call-for-papers"] .home-footer-links {
+justify-content:flex-start;gap:10px 17px;padding:14px 0
+}
+body[data-page="call-for-papers"] .home-footer-bottom {
+flex-direction:column;gap:3px;font-size:9px
+}
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+min-height:76px;gap:20px
+}
+body[data-page="call-for-papers"] .home-brand-divider {
+width:1px;height:31px;flex:0 0 1px;background:#b7b5cc;margin-inline:2px
+}
+body[data-page="call-for-papers"] .home-brand-event {
+font-size:13px;font-weight:800;line-height:1.35;white-space:nowrap
+}
+body[data-page="call-for-papers"] .home-header .wordmark {
+flex:1;min-width:0;gap:9px
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+gap:0
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+border:0;padding:8px 0 8px 18px;min-width:72px;font:500 11px var(--mono);color:#414b7d;white-space:nowrap
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+gap:clamp(15px,2.3vw,30px)
+}
+body[data-page="call-for-papers"] .home-site-footer {
+padding:38px 0 20px;background:#f2f1f7;color:#202b68
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr 1.25fr 1.1fr;gap:26px;align-items:start;padding-bottom:30px
+}
+body[data-page="call-for-papers"] .home-footer-unit {
+display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:0
+}
+body[data-page="call-for-papers"] .home-footer-label {
+font-size:12px;font-weight:700;color:#41435a;margin:0
+}
+body[data-page="call-for-papers"] .home-footer-body {
+display:flex;align-items:center;gap:10px;min-height:44px;min-width:0
+}
+body[data-page="call-for-papers"] .home-footer-mark {
+width:38px;height:36px;flex:0 0 38px;border:1px dashed #9e9abc;color:#62668f;font:500 8px/1.35 var(--mono)
+}
+body[data-page="call-for-papers"] .home-footer-unit strong {
+font-size:13px;line-height:1.45;color:#252f69
+}
+body[data-page="call-for-papers"] .home-footer-unit div>span {
+font-size:10px;line-height:1.45;color:#626887
+}
+body[data-page="call-for-papers"] .home-footer-meta {
+padding-top:17px;border-top:1px solid #dedce9;text-align:center
+}
+body[data-page="call-for-papers"] .home-footer-copyright {
+font-size:11px;line-height:1.6;color:#676b80;margin:0 0 5px
+}
+body[data-page="call-for-papers"] .home-footer-contact {
+font-size:11px;line-height:1.6;color:#676b80;margin:0
+}
+body[data-page="call-for-papers"] .home-footer-contact a {
+font-weight:700;color:#3a467e;letter-spacing:.04em
+}
+body[data-page="call-for-papers"] .home-footer-contact a:hover {
+text-decoration:underline;text-underline-offset:3px
+}
+@media(max-width:1050px) {
+body[data-page="call-for-papers"] .home-header .header-inner {
+gap:12px
+}
+body[data-page="call-for-papers"] .home-header .wordmark {
+gap:7px
+}
+body[data-page="call-for-papers"] .home-brand-event {
+font-size:12px
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+gap:13px;font-size:12px
+}
+}
+@media(max-width:820px) {
+body[data-page="call-for-papers"] .home-header .header-inner {
+gap:8px
+}
+body[data-page="call-for-papers"] .home-header .home-brand-institute small {
+display:none
+}
+body[data-page="call-for-papers"] .home-header .home-brand-divider {
+height:25px
+}
+body[data-page="call-for-papers"] .home-header .home-brand-event {
+white-space:normal;max-width:145px
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:repeat(3,minmax(0,1fr));gap:14px
+}
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-header .header-inner {
+min-height:66px
+}
+body[data-page="call-for-papers"] .home-header .wordmark {
+flex:1;gap:7px
+}
+body[data-page="call-for-papers"] .home-header .home-brand-institute {
+font-size:11px
+}
+body[data-page="call-for-papers"] .home-header .home-brand-event {
+font-size:11px;max-width:100px
+}
+body[data-page="call-for-papers"] .home-header .mark-placeholder {
+width:31px;height:31px;flex-basis:31px
+}
+body[data-page="call-for-papers"] .home-header .home-brand-divider {
+height:23px;margin-inline:0
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+top:66px
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+min-width:66px;padding-left:7px;font-size:10px
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr;gap:0;padding-bottom:18px
+}
+body[data-page="call-for-papers"] .home-footer-unit {
+padding:10px 0;border-bottom:1px solid #dedce9
+}
+body[data-page="call-for-papers"] .home-footer-unit:last-child {
+border-bottom:0
+}
+body[data-page="call-for-papers"] .home-footer-meta {
+padding-top:13px
+}
+body[data-page="call-for-papers"] .home-footer-copyright,
+body[data-page="call-for-papers"] .home-footer-contact {
+font-size:10px
+}
+}
+body[data-page="call-for-papers"] .home-site-footer>.shell {
+width:min(1080px,calc(100% - var(--gutter)*2))
+}
+body[data-page="call-for-papers"] .home-site-footer {
+background:#d5cbea;padding:54px 0 24px;color:#28243a
+}
+body[data-page="call-for-papers"] .home-site-footer>.shell {
+width:min(1000px,calc(100% - var(--gutter)*2))
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr 1.65fr 1.2fr;gap:30px;align-items:start;padding-bottom:56px
+}
+body[data-page="call-for-papers"] .home-footer-unit {
+display:flex;flex-direction:column;align-items:flex-start;gap:17px;padding:0;border:0;min-width:0
+}
+body[data-page="call-for-papers"] .home-footer-label {
+font-size:17px;font-weight:700;color:#342f43;margin:0
+}
+body[data-page="call-for-papers"] .home-footer-body {
+display:flex;align-items:center;gap:12px;min-height:50px;min-width:0
+}
+body[data-page="call-for-papers"] .home-footer-mark {
+display:grid;place-items:center;width:155px;height:48px;flex:0 1 155px;border:0;background:rgba(255,255,255,.28);color:#625a7a;text-align:center;font:500 10px/1.4 var(--mono)
+}
+body[data-page="call-for-papers"] .home-footer-unit strong {
+font-size:14px;line-height:1.45;color:#28243a
+}
+body[data-page="call-for-papers"] .home-footer-unit div>span {
+font-size:11px;line-height:1.45;color:#514c60
+}
+body[data-page="call-for-papers"] .home-footer-body-co {
+gap:10px;justify-content:flex-start
+}
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-mark {
+width:145px;flex-basis:145px
+}
+body[data-page="call-for-papers"] .home-footer-unit-divider {
+width:1px;height:42px;flex:0 0 1px;background:#463568;margin:0 3px
+}
+body[data-page="call-for-papers"] .home-footer-caption {
+font-size:11px;color:#514c60;line-height:1.45
+}
+body[data-page="call-for-papers"] .home-footer-meta {
+padding:0;border:0;text-align:center
+}
+body[data-page="call-for-papers"] .home-footer-copyright {
+font-size:16px;line-height:1.5;color:#3a3547;margin:0 0 2px
+}
+body[data-page="call-for-papers"] .home-footer-contact {
+font-size:16px;line-height:1.5;color:#3a3547;margin:0
+}
+body[data-page="call-for-papers"] .home-footer-contact a {
+font-weight:500;color:inherit;letter-spacing:.06em
+}
+@media(max-width:1050px) {
+body[data-page="call-for-papers"] .home-site-footer>.shell {
+width:calc(100% - 64px)
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr 1.5fr 1.1fr;gap:20px
+}
+body[data-page="call-for-papers"] .home-footer-mark {
+width:125px;flex-basis:125px
+}
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-mark {
+width:115px;flex-basis:115px
+}
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-site-footer {
+padding:28px 0 20px
+}
+body[data-page="call-for-papers"] .home-site-footer>.shell {
+width:calc(100% - 40px)
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr;gap:22px;padding-bottom:28px
+}
+body[data-page="call-for-papers"] .home-footer-unit {
+gap:8px;padding:0
+}
+body[data-page="call-for-papers"] .home-footer-label {
+font-size:15px
+}
+body[data-page="call-for-papers"] .home-footer-body {
+flex-wrap:wrap;gap:8px
+}
+body[data-page="call-for-papers"] .home-footer-mark {
+width:136px;height:45px;flex-basis:136px
+}
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-mark {
+width:115px;flex-basis:115px
+}
+body[data-page="call-for-papers"] .home-footer-caption {
+font-size:12px
+}
+body[data-page="call-for-papers"] .home-footer-copyright,
+body[data-page="call-for-papers"] .home-footer-contact {
+font-size:13px
+}
+}
+body[data-page="call-for-papers"] .home-institute-logo {
+display:block;width:190px;height:auto;max-width:22vw;flex:0 0 auto
+}
+body[data-page="call-for-papers"] .home-footer-organizer {
+min-height:50px;gap:0
+}
+body[data-page="call-for-papers"] .home-footer-org-logo {
+display:block;width:min(220px,100%);height:auto;max-width:100%
+}
+@media(max-width:1050px) {
+body[data-page="call-for-papers"] .home-institute-logo {
+width:158px;max-width:22vw
+}
+}
+@media(max-width:820px) {
+body[data-page="call-for-papers"] .home-institute-logo {
+width:150px;max-width:24vw
+}
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-institute-logo {
+width:115px;max-width:34vw
+}
+body[data-page="call-for-papers"] .home-header .home-brand-event {
+max-width:80px
+}
+body[data-page="call-for-papers"] .home-footer-org-logo {
+width:min(210px,100%)
+}
+}
+body[data-page="call-for-papers"] .home-site-footer {
+background:#D5CCE94D
+}
+body[data-page="call-for-papers"] .home-footer-label {
+font-size:18px;font-weight:400;color:#D5CCE980
+}
+body[data-page="call-for-papers"] .home-footer-caption,
+body[data-page="call-for-papers"] .home-footer-unit strong,
+body[data-page="call-for-papers"] .home-footer-unit div>span {
+font-size:16px;font-weight:400;color:#393939;line-height:1.5
+}
+body[data-page="call-for-papers"] .home-footer-mark {
+font-size:16px;font-weight:400;color:#393939;line-height:1.3;min-height:58px
+}
+body[data-page="call-for-papers"] .home-footer-copyright,
+body[data-page="call-for-papers"] .home-footer-contact,
+body[data-page="call-for-papers"] .home-footer-contact a {
+font-size:16px;font-weight:400;color:#393939
+}
+@media(max-width:1050px) {
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-mark {
+width:115px;flex-basis:115px
+}
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-footer-label {
+font-size:18px
+}
+body[data-page="call-for-papers"] .home-footer-caption,
+body[data-page="call-for-papers"] .home-footer-unit strong,
+body[data-page="call-for-papers"] .home-footer-unit div>span {
+font-size:16px
+}
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-mark {
+width:145px;flex-basis:145px
+}
+body[data-page="call-for-papers"] .home-footer-copyright,
+body[data-page="call-for-papers"] .home-footer-contact,
+body[data-page="call-for-papers"] .home-footer-contact a {
+font-size:16px
+}
+}
+body[data-page="call-for-papers"] .home-footer-unit small.home-footer-label {
+font-size:18px;font-weight:400;color:#D5CCE980
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-footer-unit small.home-footer-label {
+font-size:18px
+}
+}
+body[data-page="call-for-papers"] .home-footer-unit small.home-footer-label {
+font-size:18px;font-weight:400;color:#393939
+}
+body[data-page="call-for-papers"] .home-footer-caption {
+display:none
+}
+body[data-page="call-for-papers"] .home-footer-unit strong {
+display:none
+}
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-mark {
+font-size:16px;font-weight:400;color:#393939
+}
+body[data-page="call-for-papers"] .home-footer-unit .home-footer-mark {
+font-size:16px;font-weight:400;color:#393939
+}
+body[data-page="call-for-papers"] .home-footer-ntut-logo {
+display:block;width:min(220px,100%);height:auto;max-width:100%;flex:0 1 220px;object-fit:contain
+}
+body[data-page="call-for-papers"] .home-footer-college-logo {
+display:block;width:min(160px,100%);height:auto;max-width:100%;flex:0 1 160px;object-fit:contain
+}
+body[data-page="call-for-papers"] .home-footer-nstc-logo {
+display:block;width:min(230px,100%);height:auto;max-width:100%;flex:0 1 230px;object-fit:contain
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-footer-ntut-logo {
+width:min(200px,100%);flex-basis:200px
+}
+body[data-page="call-for-papers"] .home-footer-college-logo {
+width:min(145px,100%);flex-basis:145px
+}
+body[data-page="call-for-papers"] .home-footer-nstc-logo {
+width:min(200px,100%);flex-basis:200px
+}
+}
+body[data-page="call-for-papers"] .home-header {
+background:rgba(255,255,255,.9);box-shadow:0 1px 15px 0 #D5CCE980;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+}
+body[data-page="call-for-papers"] .home-brand-event {
+font-size:20px;font-weight:700;color:#000E5D
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+font-size:16px;font-weight:700
+}
+body[data-page="call-for-papers"] .home-header .main-nav a {
+font-weight:700;color:#000E5DB2
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+min-width:90px;font-size:16px;font-weight:400;color:#000E5DB2
+}
+@media(max-width:1050px) {
+body[data-page="call-for-papers"] .home-brand-event {
+font-size:16px
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+font-size:14px
+}
+body[data-page="call-for-papers"] .home-header .main-nav a {
+font-size:14px
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+min-width:76px;font-size:14px
+}
+}
+@media(max-width:820px) {
+body[data-page="call-for-papers"] .home-brand-event {
+font-size:13px
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+font-size:12px
+}
+body[data-page="call-for-papers"] .home-header .main-nav a {
+font-size:12px
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+min-width:68px;font-size:12px
+}
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-brand-event {
+font-size:11px
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+font-size:12px
+}
+body[data-page="call-for-papers"] .home-header .main-nav a {
+font-size:12px
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+min-width:66px;padding-left:7px;font-size:11px
+}
+}
+body[data-page="call-for-papers"] .home-header {
+height:88px;background:rgba(255,255,255,.7);box-shadow:0 1px 15px rgba(213,204,233,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+height:87px;min-height:87px
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr 1.65fr 1.2fr;gap:24px
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2) {
+position:relative;padding-left:26px
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2)::before {
+content:"";position:absolute;left:0;top:50%;width:1px;height:40px;background:#000E5D;transform:translateY(-50%)
+}
+body[data-page="call-for-papers"] .home-footer-body-co {
+gap:10px;flex-wrap:nowrap
+}
+body[data-page="call-for-papers"] .home-footer-ntut-logo {
+display:block;width:min(225px,100%);max-width:225px;height:auto;flex:0 1 225px;object-fit:contain
+}
+body[data-page="call-for-papers"] .home-footer-college-logo {
+display:block;width:min(145px,100%);max-width:145px;height:auto;flex:0 1 145px;object-fit:contain
+}
+body[data-page="call-for-papers"] .home-footer-nstc-logo {
+display:block;width:min(230px,100%);max-width:230px;height:auto;flex:0 1 230px;object-fit:contain
+}
+@media(max-width:1050px) {
+body[data-page="call-for-papers"] .home-header {
+height:72px
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+height:71px;min-height:71px
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr 1.5fr 1.1fr;gap:14px
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2) {
+padding-left:18px
+}
+body[data-page="call-for-papers"] .home-footer-ntut-logo {
+width:min(180px,100%);flex-basis:180px
+}
+body[data-page="call-for-papers"] .home-footer-college-logo {
+width:min(115px,100%);flex-basis:115px
+}
+body[data-page="call-for-papers"] .home-footer-nstc-logo {
+width:min(200px,100%);flex-basis:200px
+}
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-header {
+height:66px
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+height:65px;min-height:65px
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns:1fr;gap:15px;padding-bottom:28px
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2) {
+padding:16px 0 0
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2)::before {
+left:0;top:0;width:100%;height:1px;transform:none
+}
+body[data-page="call-for-papers"] .home-footer-body-co {
+flex-wrap:wrap;gap:8px
+}
+body[data-page="call-for-papers"] .home-footer-ntut-logo {
+width:min(190px,54vw);flex-basis:min(190px,54vw)
+}
+body[data-page="call-for-papers"] .home-footer-college-logo {
+width:min(130px,34vw);flex-basis:min(130px,34vw)
+}
+body[data-page="call-for-papers"] .home-footer-nstc-logo {
+width:min(200px,100%);flex-basis:200px
+}
+}
+body[data-page="call-for-papers"] .home-header {
+position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(1440px,100%);height:88px;z-index:1000;background:rgba(255,255,255,.70);box-shadow:0 1px 15px 0 rgba(213,204,233,.50);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+height:88px;min-height:88px
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2)::before {
+top:auto;bottom:6px;transform:none
+}
+@media (max-width:1050px) {
+body[data-page="call-for-papers"] .home-header {
+height:72px
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+height:72px;min-height:72px
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2)::before {
+bottom:6px
+}
+}
+@media (max-width:620px) {
+body[data-page="call-for-papers"] .home-header {
+height:66px
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+height:66px;min-height:66px
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2)::before {
+left:0;top:0;bottom:auto;width:100%;height:1px;transform:none
+}
+}
+body[data-page="call-for-papers"] .home-header {
+left:0;transform:none;width:100%;max-width:none
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+width:min(1296px,calc(100% - var(--gutter)*2));margin-inline:auto
+}
+@media (max-width:620px) {
+body[data-page="call-for-papers"] .home-header .lang-btn {
+display:none
+}
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;font-size:0;line-height:0
+}
+body[data-page="call-for-papers"] .home-header .menu-btn svg {
+display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+top:66px
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2)::before {
+display:none
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n/**/+2) {
+padding:0
+}
+body[data-page="call-for-papers"] .home-footer-body-co {
+flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:12px
+}
+}
+@media (max-width:620px) {
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-ntut-logo,
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-college-logo {
+flex:0 0 auto;height:auto
+}
+}
+@media (max-width: 620px)  {
+body[data-page="call-for-papers"] .home-brand-event {
+max-width: 130px;
+    font-family: "Noto Sans TC", var(--sans);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .7px;
+    color: #000E5D;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn {
+border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+}
+@media (max-width: 620px)  {
+body[data-page="call-for-papers"] .home-header .home-brand-event {
+max-width: 130px;
+    font-family: "Noto Sans TC", var(--sans);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .7px;
+    color: #000E5D;
+}
+}
+@media(max-width:820px) {
+body[data-page="call-for-papers"] .home-header .home-brand-event {
+white-space:nowrap;max-width:none;flex:0 0 auto;
+}
+}
+@media(max-width:620px) {
+body[data-page="call-for-papers"] .home-header .wordmark {
+min-width:0;gap:5px;
+}
+body[data-page="call-for-papers"] .home-institute-logo {
+width:min(84px,22vw);max-width:22vw;
+}
+body[data-page="call-for-papers"] .home-header .home-brand-event {
+font-size:clamp(8px,2.6vw,10px);line-height:1.2;white-space:nowrap;max-width:none;
+}
+}
+@media (max-width: 620px)  {
+body[data-page="call-for-papers"] .home-header .lang-btn {
+display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display: none;
+}
+}
+@media (min-width: 621px) and (max-width: 820px)  {
+body[data-page="call-for-papers"] .home-header .menu-btn svg {
+display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+}
+body[data-page="call-for-papers"] .home-nav-desktop {
+display: none;
+}
+@media (min-width: 1051px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+justify-content: flex-start;
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+width: 485px;
+    height: 60px;
+    margin-left: auto;
+    justify-content: flex-end;
+}
+body[data-page="call-for-papers"] .home-nav-desktop {
+display: flex;
+    width: 100%;
+    height: 60px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+}
+body[data-page="call-for-papers"] .home-nav-desktop a {
+color: var(--WF-600, #717D96);
+    text-align: center;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: .3;
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+height: 60px;
+    margin-right: 48px;
+    margin-left: 0;
+    align-items: center;
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+height: 60px;
+}
+body[data-page="call-for-papers"] .home-header .cta-small,
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display: none;
+}
+}
+@media (max-width: 620px)  {
+body[data-page="call-for-papers"] .home-footer-body-co {
+flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-ntut-logo {
+width: min(190px, calc((100% - 8px) * .6));
+    max-width: min(190px, calc((100% - 8px) * .6));
+    flex: 0 1 min(190px, calc((100% - 8px) * .6));
+}
+body[data-page="call-for-papers"] .home-footer-body-co .home-footer-college-logo {
+width: min(130px, calc((100% - 8px) * .4));
+    max-width: min(130px, calc((100% - 8px) * .4));
+    flex: 0 1 min(130px, calc((100% - 8px) * .4));
+}
+}
+@media (max-width: 620px)  {
+body[data-page="call-for-papers"] .home-footer-meta {
+display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+}
+body[data-page="call-for-papers"] .home-footer-copyright,
+body[data-page="call-for-papers"] .home-footer-contact,
+body[data-page="call-for-papers"] .home-footer-contact a {
+align-self: stretch;
+    color: #393939;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: .8px;
+}
+body[data-page="call-for-papers"] .home-footer-mobile-break {
+display: initial;
+}
+}
+@media (min-width: 621px) and (max-width: 820px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+gap: 8px;
+}
+body[data-page="call-for-papers"] .home-institute-logo {
+width: clamp(96px, 16vw, 132px);
+    max-width: none;
+}
+body[data-page="call-for-papers"] .home-brand-event {
+max-width: 150px;
+    font-size: clamp(10px, 1.6vw, 13px);
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+position: static;
+    inset: auto;
+    display: flex;
+    flex: 0 1 auto;
+    width: auto;
+    height: auto;
+    margin: 0 0 0 auto;
+    padding: 0;
+    align-items: center;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: clamp(6px, 1.1vw, 10px);
+    border: 0;
+    background: transparent;
+    font-size: clamp(10px, 1.45vw, 12px);
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .main-nav a {
+padding: 5px 0;
+    font-size: inherit;
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display: none;
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+flex: 0 0 auto;
+    margin-left: 0;
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+min-width: 66px;
+    padding: 8px 0 8px 5px;
+    font-size: 10px;
+}
+}
+@media (min-width: 621px) and (max-width: 820px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+justify-content: space-between;
+    gap: 12px;
+}
+body[data-page="call-for-papers"] .home-header .wordmark {
+flex: 1 1 auto;
+    min-width: 0;
+    gap: 7px;
+}
+body[data-page="call-for-papers"] .home-institute-logo {
+width: clamp(84px, 16vw, 132px);
+    max-width: none;
+}
+body[data-page="call-for-papers"] .home-brand-event {
+max-width: none;
+    font-size: clamp(12px, 1.75vw, 14px);
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+display: none;
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+flex: 0 0 auto;
+    margin-left: auto;
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+display: inline-flex;
+    min-width: 66px;
+    padding: 8px 0 8px 5px;
+    font-size: 10px;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display: none;
+}
+}
+@media (min-width: 821px) and (max-width: 1050px)  {
+body[data-page="call-for-papers"] .home-header {
+height: 88px;
+}
+body[data-page="call-for-papers"] .home-header .header-inner {
+height: 88px;
+    min-height: 88px;
+    gap: clamp(8px, 1vw, 14px);
+}
+body[data-page="call-for-papers"] .home-header .wordmark {
+flex: 0 1 auto;
+    min-width: 0;
+    gap: clamp(6px, .9vw, 9px);
+}
+body[data-page="call-for-papers"] .home-institute-logo {
+width: clamp(104px, 13vw, 136px);
+    max-width: none;
+}
+body[data-page="call-for-papers"] .home-brand-event {
+flex: 0 1 auto;
+    max-width: none;
+    font-size: clamp(10px, 1.2vw, 12.5px);
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+position: static;
+    inset: auto;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0;
+    border: 0;
+    background: transparent;
+    font-size: clamp(10px, 1.15vw, 12px);
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-nav-desktop {
+display: flex;
+    flex: 1 1 auto;
+    width: auto;
+    height: 60px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(8px, 1vw, 12px);
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-nav-desktop a {
+color: var(--WF-600, #717D96);
+    text-align: center;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: inherit;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: .3;
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+height: 60px;
+    flex: 0 0 auto;
+    margin: 0;
+    align-items: center;
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+display: inline-flex;
+    min-width: clamp(66px, 8.5vw, 90px);
+    height: 60px;
+    padding: 8px 0;
+    font-size: clamp(11px, 1.35vw, 14px);
+}
+body[data-page="call-for-papers"] .home-header .cta-small,
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display: none;
+}
+}
+@media (min-width: 821px) and (max-width: 1050px)  {
+body[data-page="call-for-papers"] .home-nav-desktop {
+justify-content: center;
+}
+}
+@media (min-width: 821px) and (max-width: 1050px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+flex-wrap: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .header-tools,
+body[data-page="call-for-papers"] .home-header .lang-btn {
+flex: 0 0 auto;
+    white-space: nowrap;
+}
+}
+@media (min-width: 621px) and (max-width: 1099px)  {
+body[data-page="call-for-papers"] .home-site-footer {
+padding: 28px 0 20px;
+}
+body[data-page="call-for-papers"] .home-site-footer > .shell {
+width: calc(100% - 40px);
+}
+body[data-page="call-for-papers"] .home-footer-units {
+grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding-bottom: 28px;
+}
+body[data-page="call-for-papers"] .home-footer-unit {
+gap: 8px;
+    padding: 0;
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n + 2) {
+padding: 0;
+}
+body[data-page="call-for-papers"] .home-footer-unit:nth-child(n + 2)::before {
+display: none;
+}
+body[data-page="call-for-papers"] .home-footer-body {
+flex-wrap: wrap;
+    gap: 8px;
+}
+body[data-page="call-for-papers"] .home-footer-body-co {
+flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+body[data-page="call-for-papers"] .home-footer-ntut-logo {
+width: min(190px, calc((100% - 8px) * .6));
+    max-width: min(190px, calc((100% - 8px) * .6));
+    flex: 0 1 min(190px, calc((100% - 8px) * .6));
+}
+body[data-page="call-for-papers"] .home-footer-college-logo {
+width: min(130px, calc((100% - 8px) * .4));
+    max-width: min(130px, calc((100% - 8px) * .4));
+    flex: 0 1 min(130px, calc((100% - 8px) * .4));
+}
+body[data-page="call-for-papers"] .home-footer-nstc-logo {
+width: min(200px, 100%);
+    flex-basis: min(200px, 100%);
+}
+body[data-page="call-for-papers"] .home-footer-meta {
+display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+}
+body[data-page="call-for-papers"] .home-footer-copyright,
+body[data-page="call-for-papers"] .home-footer-contact,
+body[data-page="call-for-papers"] .home-footer-contact a {
+color: #393939;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: .8px;
+}
+body[data-page="call-for-papers"] .home-footer-mobile-break {
+display: initial;
+}
+}
+@media (min-width: 821px) and (max-width: 1050px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 14px);
+    flex-wrap: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .wordmark,
+body[data-page="call-for-papers"] .home-header .main-nav,
+body[data-page="call-for-papers"] .home-header .header-tools {
+min-width: 0;
+    margin: 0;
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+display: flex;
+    justify-content: center;
+    width: 100%;
+}
+body[data-page="call-for-papers"] .home-nav-desktop {
+display: flex;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    justify-content: center;
+    gap: clamp(8px, 1vw, 12px);
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-nav-desktop a,
+body[data-page="call-for-papers"] .home-header .lang-btn {
+flex: 0 0 auto;
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+justify-self: end;
+    flex: 0 0 auto;
+}
+}
+@media (max-width: 820px)  {
+body[data-page="call-for-papers"] .home-header .header-tools {
+display: flex;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #000E5D;
+    font-size: 0;
+    line-height: 0;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn svg {
+display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+body[data-page="call-for-papers"] .home-header .main-nav.open {
+position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 12px var(--gutter) 22px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+    z-index: 31;
+}
+body[data-page="call-for-papers"] .home-header .main-nav.open a {
+display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+body[data-page="call-for-papers"] .home-header .main-nav.open a:last-child {
+border-bottom: 0;
+}
+}
+body[data-page="call-for-papers"] .home-footer-logo-link {
+display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-cid {
+width: min(220px, 100%);
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-ntut {
+width: min(225px, 100%);
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-college {
+width: min(145px, 100%);
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-nstc {
+width: min(230px, 100%);
+}
+body[data-page="call-for-papers"] .home-footer-body .home-footer-logo-link > img {
+width: 100%;
+  max-width: 100%;
+  height: auto;
+  flex: 0 0 auto;
+}
+@media (max-width: 1050px)  {
+body[data-page="call-for-papers"] .home-footer-logo-link-ntut {
+width: min(180px, 100%);
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-college {
+width: min(115px, 100%);
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-nstc {
+width: min(200px, 100%);
+}
+}
+@media (max-width: 768px)  {
+body[data-page="call-for-papers"] .home-footer-body-co {
+width: 100%;
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-cid {
+width: min(220px, 100%);
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-ntut {
+width: min(190px, calc((100% - 8px) * .6));
+    flex: 0 1 min(190px, calc((100% - 8px) * .6));
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-college {
+width: min(130px, calc((100% - 8px) * .4));
+    flex: 0 1 min(130px, calc((100% - 8px) * .4));
+}
+body[data-page="call-for-papers"] .home-footer-logo-link-nstc {
+width: min(200px, 100%);
+}
+}
+@media (max-width: 620px)  {
+body[data-page="call-for-papers"] .home-footer-logo-link-cid {
+width: min(210px, 100%);
+}
+}
+@media (max-width: 768px)  {
+body[data-page="call-for-papers"] .home-header .wordmark {
+flex-wrap: nowrap;
+    gap: clamp(5px, 1.5vw, 7px);
+}
+body[data-page="call-for-papers"] .home-header-logo-link {
+flex: 0 0 auto;
+}
+body[data-page="call-for-papers"] .home-institute-logo {
+width: clamp(92px, 24vw, 150px);
+    max-width: none;
+    flex: 0 0 auto;
+}
+body[data-page="call-for-papers"] .home-header .home-brand-divider {
+margin-inline: 0;
+}
+body[data-page="call-for-papers"] .home-header .home-brand-event {
+flex: 0 1 auto;
+    min-width: 0;
+    max-width: none;
+    font-size: clamp(12px, 3.2vw, 16px);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+}
+body[data-page="call-for-papers"] .home-header .lang-btn {
+display: inline-flex !important;
+}
+body[data-page="call-for-papers"].english .home-footer-copyright {
+white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+body[data-page="call-for-papers"].english .home-footer-mobile-break,
+body[data-page="call-for-papers"].english .home-footer-copyright span:not(:first-of-type) {
+display: none !important;
+}
+body[data-page="call-for-papers"] .home-header .main-nav .lang-btn {
+min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #000E5DB2;
+  font: 700 16px/1 "Noto Sans TC", sans-serif;
+  white-space: nowrap;
+}
+@media (min-width: 1051px)  {
+body[data-page="call-for-papers"] .home-nav-desktop {
+width: auto;
+    flex: 0 0 auto;
+}
+}
+@media (min-width: 1051px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+display: flex;
+    align-items: center;
+}
+body[data-page="call-for-papers"] .home-header .wordmark,
+body[data-page="call-for-papers"] .home-header .main-nav,
+body[data-page="call-for-papers"] .home-header .home-nav-desktop {
+align-items: center;
+}
+body[data-page="call-for-papers"] .home-header .main-nav .lang-btn {
+display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    margin: 0;
+    padding-block: 0;
+    line-height: 1;
+    vertical-align: middle;
+}
+}
+@media (min-width: 621px) and (max-width: 1050px)  {
+body[data-page="call-for-papers"] .home-header .main-nav {
+display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(4px, .8vw, 9px);
+}
+body[data-page="call-for-papers"] .home-nav-desktop {
+flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: clamp(5px, .85vw, 10px);
+}
+body[data-page="call-for-papers"] .home-header .main-nav .lang-btn {
+flex: 0 0 auto;
+    min-width: 0;
+    margin: 0;
+    white-space: nowrap;
+}
+}
+@media (max-width: 820px)  {
+body[data-page="call-for-papers"] .home-header .main-nav.open .lang-btn {
+align-self: flex-start;
+    margin: 8px 0 0;
+}
+}
+@media (min-width: 621px) and (max-width: 1050px)  {
+body[data-page="call-for-papers"] .home-header .main-nav {
+display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    align-content: center;
+    height: 60px;
+    min-height: 60px;
+    min-width: 0;
+    gap: clamp(4px, .55vw, 6px);
+}
+body[data-page="call-for-papers"] .home-nav-desktop {
+display: flex;
+    flex: 0 1 auto;
+    width: auto;
+    height: 60px;
+    min-height: 0;
+    min-width: 0;
+    flex-flow: row nowrap;
+    align-items: center;
+    align-content: center;
+    justify-content: flex-end;
+    gap: clamp(5px, .65vw, 7px);
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-nav-desktop a {
+flex: 0 0 auto;
+    line-height: 1;
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .main-nav .lang-btn {
+display: inline-flex !important;
+    flex: 0 0 auto;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 0;
+    height: 60px;
+    margin: 0;
+    padding: 0;
+    font: 700 clamp(11px, 1.3vw, 14px)/1 "Noto Sans TC", sans-serif;
+    white-space: nowrap;
+}
+}
+@media (max-width: 820px)  {
+body[data-page="call-for-papers"] .home-header .main-nav.open {
+flex-flow: column nowrap;
+    align-items: stretch;
+    height: auto;
+    min-height: 0;
+}
+body[data-page="call-for-papers"] .home-header .main-nav.open .lang-btn {
+align-self: flex-start;
+    height: 44px;
+    margin: 8px 0 0;
+}
+}
+body[data-page="call-for-papers"] .home-header .mobile-lang-btn {
+display: none !important;
+}
+@media (max-width: 620px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+}
+body[data-page="call-for-papers"] .home-header .wordmark {
+flex: 0 1 auto;
+    min-width: 0;
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-left: auto;
+}
+body[data-page="call-for-papers"] .home-header .mobile-lang-btn {
+display: inline-flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 42px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: #000E5DB2;
+    font: 700 12px/1 "Noto Sans TC", sans-serif;
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display: inline-flex !important;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #000E5D;
+    font-size: 0;
+    line-height: 0;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn svg {
+display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+}
+@media (min-width: 821px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+body[data-page="call-for-papers"] .home-header .wordmark {
+flex: 0 0 auto;
+    align-items: center;
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+position: static;
+    display: flex !important;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    min-width: 0;
+    height: 60px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+body[data-page="call-for-papers"] .home-nav-links {
+display: flex;
+    flex: 0 0 auto;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 24px;
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-nav-links a {
+flex: 0 0 auto;
+    padding: 9px 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .main-nav .lang-btn {
+display: inline-flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    line-height: 1;
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+display: flex;
+    flex: 0 0 0;
+    width: 0;
+    margin: 0 48px 0 0;
+    padding: 0;
+    overflow: visible;
+}
+}
+@media (min-width: 821px) and (max-width: 1050px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 0;
+    align-items: center;
+    gap: clamp(6px, 1vw, 12px);
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+width: 100%;
+    flex: 1 1 auto;
+    gap: clamp(6px, .8vw, 9px);
+    margin: 0;
+}
+body[data-page="call-for-papers"] .home-nav-links {
+flex: 0 1 auto;
+    justify-content: flex-end;
+    gap: clamp(6px, .8vw, 9px);
+    min-width: 0;
+}
+body[data-page="call-for-papers"] .home-nav-links a {
+font-size: clamp(11px, 1.25vw, 13px);
+}
+body[data-page="call-for-papers"] .home-header .main-nav .lang-btn {
+min-width: clamp(48px, 6vw, 66px);
+    font-size: clamp(11px, 1.25vw, 13px);
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+width: 0;
+    margin: 0;
+}
+}
+@media (max-width: 820px)  {
+body[data-page="call-for-papers"] .home-header .header-inner {
+display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+body[data-page="call-for-papers"] .home-header .wordmark {
+flex: 0 1 auto;
+    min-width: 0;
+    align-items: center;
+}
+body[data-page="call-for-papers"] .home-header .main-nav {
+display: contents !important;
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+body[data-page="call-for-papers"] .home-nav-links {
+display: none;
+}
+body[data-page="call-for-papers"] .home-header .main-nav .lang-btn {
+display: inline-flex !important;
+    flex: 0 0 auto;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 42px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0 0 0 auto;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: #000E5DB2;
+    font: 700 12px/1 "Noto Sans TC", sans-serif;
+    white-space: nowrap;
+}
+body[data-page="call-for-papers"] .home-header .header-tools {
+display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn {
+display: inline-flex !important;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #000E5D;
+    font-size: 0;
+    line-height: 0;
+}
+body[data-page="call-for-papers"] .home-header .menu-btn svg {
+display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+body[data-page="call-for-papers"] .home-header .main-nav.open {
+position: static;
+    display: contents !important;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+body[data-page="call-for-papers"] .home-header .main-nav.open .home-nav-links {
+display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 31;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 0;
+    width: auto;
+    padding: 12px var(--gutter) 22px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+}
+body[data-page="call-for-papers"] .home-header .main-nav.open a {
+display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+body[data-page="call-for-papers"] .home-header .main-nav.open .lang-btn {
+display: inline-flex !important;
+    align-self: center;
+    margin: 0 0 0 auto;
+}
+}
+@media (min-width: 821px)  {
+body[data-page="call-for-papers"] .home-header .main-nav a.home-submit-cta {
+display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 32px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, hsl(235.3846deg 31.401% 77%) 0%, #777CB8 100%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+}
+body[data-page="call-for-papers"] .home-header .main-nav a.home-submit-cta::after {
+display: none;
+}
+}
+@media (max-width: 820px)  {
+body[data-page="call-for-papers"] .home-header .home-submit-cta {
+display: none !important;
+}
+}
+
+/* Make the current Submission destination visibly active. */
+body[data-page="call-for-papers"] .home-nav-links a[aria-current="page"] {
+  color: #000E5D;
+  font-weight: 700;
+}
+
+
+/* CFP title rhythm: reuse the news heading and align the following deadline chip. */
+#main.submission-page {
+  padding-top: 0 !important;
+}
+#main.submission-page .submission-page-heading {
+  margin: 0;
+}
+#main.submission-page .submission-deadline-row {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin: 0 auto 56px;
+  padding: 0 20px;
+}
+#main.submission-page .submission-deadline-chip {
+  margin-top: 0;
+}
+@media (max-width: 560px) {
+  #main.submission-page .submission-deadline-row {
+    margin-bottom: 36px;
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+}
+
+
+/* Match CFP heading top offset to the news page across header breakpoints. */
+#main.submission-page {
+  padding-top: 88px !important;
+}
+@media (max-width: 1099px) and (min-width: 621px) {
+  #main.submission-page {
+    padding-top: 72px !important;
+  }
+}
+@media (max-width: 620px) {
+  #main.submission-page {
+    padding-top: 66px !important;
+  }
+}

@@ -5999,3 +5999,15 @@ body[data-page="call-for-papers"] .home-nav-links a[aria-current="page"] {
     padding-top: 66px !important;
   }
 }
+
+
+/* Call-for-papers: stack guideline cards and keep ordinals inline with headings. */
+#main.submission-page .submission-guideline-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+#main.submission-page .submission-guideline-title {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}

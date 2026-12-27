@@ -6011,3 +6011,704 @@ body[data-page="call-for-papers"] .home-nav-links a[aria-current="page"] {
   white-space: normal;
   overflow-wrap: break-word;
 }
+
+/* Program page (2026-12-27): section-title underline follows homepage tracks;
+   homepage news title underline aligned to the same gradient rule. */
+body[data-page="home"] .home-news h2::after {
+  width: 341px;
+  height: 3px;
+  background: linear-gradient(90deg, #5979B6 0%, #A77CF0 50%, var(--B-P, #F5C3B5) 100%);
+}
+body.program-page-body .home-nav-links a[aria-current="page"] {
+  color: #000E5D;
+  font-weight: 700;
+}
+#main.program-page {
+  background: #fff;
+  color: #000E5D;
+  box-sizing: border-box;
+}
+#main.program-page .program-page-heading {
+  margin: 0;
+}
+.program-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.program-section + .program-section {
+  margin-top: 72px;
+}
+.program-section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 28px;
+  color: #202B68;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+.program-section-title::after {
+  content: "";
+  display: block;
+  width: 341px;
+  height: 3px;
+  flex: none;
+  background: linear-gradient(90deg, #5979B6 0%, #A77CF0 50%, var(--B-P, #F5C3B5) 100%);
+}
+.program-schedule-wrap {
+  width: 100%;
+}
+.program-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+  color: #2B2F55;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.program-table col.program-col-time {
+  width: 190px;
+}
+.program-table th,
+.program-table td {
+  border: 1px solid #DED9EA;
+  padding: 18px 20px;
+  vertical-align: middle;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+.program-table thead th {
+  background: #F4F2F8;
+  color: #202B68;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.program-table th.program-col-time,
+.program-table td.program-time {
+  background: #EFEAF6;
+  text-align: center;
+}
+.program-table td.program-time {
+  color: #202B68;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.program-table--mobile {
+  display: none;
+}
+.program-cell-title,
+.program-cell-line,
+.program-cell-sub,
+.program-cell-time-note {
+  display: block;
+}
+.program-cell-title {
+  font-weight: 700;
+  color: #202B68;
+}
+.program-cell-line {
+  margin-top: 4px;
+}
+.program-cell-sub {
+  margin-top: 10px;
+  color: #6B7094;
+  font-size: 14px;
+}
+.program-cell-time-note {
+  margin-top: 6px;
+  color: #6B7094;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.program-cell-break {
+  background: #EFEAF6;
+  font-weight: 700;
+  text-align: center;
+}
+.program-cell-election {
+  color: #000E5D;
+  font-weight: 700;
+  text-align: center;
+}
+.program-note {
+  margin: 0;
+  max-width: 760px;
+  color: #545D88;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.program-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 768px) {
+  body[data-page="home"] .home-news h2::after {
+    width: 100%;
+    height: 2px;
+  }
+  .program-section-title::after {
+    width: 100%;
+    height: 2px;
+  }
+  .program-container {
+    width: calc(100% - 36px);
+  }
+  .program-section + .program-section {
+    margin-top: 52px;
+  }
+  .program-section-title {
+    margin-bottom: 22px;
+  }
+  .program-schedule-wrap {
+    overflow: hidden;
+  }
+  .program-table--desktop {
+    display: none;
+  }
+  .program-table--mobile {
+    display: table;
+    font-size: 15px;
+  }
+  .program-table--mobile col.program-col-time {
+    width: 112px;
+  }
+  .program-table--mobile th,
+  .program-table--mobile td {
+    padding: 14px 12px;
+  }
+  .program-table--mobile td.program-time {
+    white-space: normal;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* Program page fix (2026-12-27): homepage news underline height must follow
+   the tracks rule (flex-basis in the original rule overrides height). */
+body[data-page="home"] .home-news h2::after {
+  flex: none;
+}
+.program-table td.program-cell-break,
+.program-table td.program-cell-election {
+  text-align: center;
+}
+@media (max-width: 768px) {
+  body[data-page="home"] .home-news h2::after {
+    flex: none;
+  }
+}
+
+/* Program symposium table tweak (2026-12-27): centered 16px cells,
+   #EBE9F1 sub-row bands, and left-aligned noon meeting times. */
+.program-table th,
+.program-table td {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 16px;
+  line-height: 1.65;
+  padding: 20px 22px;
+}
+.program-table td.program-cell-break {
+  background: #EBE9F1;
+  text-align: center;
+}
+.program-table td.program-cell-departure {
+  background: #EBE9F1;
+}
+.program-table .program-cell-sub {
+  background: #EBE9F1;
+  margin: 12px -22px -20px;
+  padding: 10px 22px;
+  text-align: center;
+  font-size: 16px;
+}
+.program-table--mobile .program-cell-sub {
+  margin: 12px -12px -14px;
+  padding: 10px 12px;
+}
+.program-table .program-cell-time-note {
+  text-align: left;
+  font-size: 16px;
+}
+.program-table--mobile .program-time {
+  font-size: 16px;
+}
+@media (max-width: 768px) {
+  .program-table th,
+  .program-table td {
+    font-size: 16px;
+    line-height: 1.65;
+    padding: 16px 14px;
+  }
+  .program-table .program-cell-sub {
+    margin: 12px -14px -16px;
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+  .program-table .program-cell-time-note {
+    font-size: 16px;
+  }
+}
+
+/* Program symposium table tweak 2 (2026-12-27): top corners 10px,
+   CID meeting cells fixed to two lines. */
+.program-schedule-wrap {
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+.program-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.program-table thead th:first-child {
+  border-top-left-radius: 10px;
+}
+.program-table thead th:last-child {
+  border-top-right-radius: 10px;
+}
+.program-table td.program-cell-meeting,
+.program-table td.program-cell-election {
+  text-align: center;
+  vertical-align: middle;
+}
+.program-table td.program-cell-meeting > span,
+.program-table td.program-cell-election > span {
+  display: inline-block;
+  max-width: 11em;
+  line-height: 1.5;
+}
+
+/* Program symposium table tweak 3 (2026-12-27): CID meeting cells
+   stay on two lines in both languages (each part is its own block). */
+.program-table .program-two-line {
+  display: block;
+  max-width: 11em;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+.program-table .program-two-line-part {
+  display: block;
+}
+
+/* Program symposium table tweak 4 (2026-12-28): tea break and board
+   election use regular weight like the other body cells. */
+.program-table td.program-cell-break,
+.program-table td.program-cell-election {
+  font-weight: 400;
+}
+.program-table td.program-cell-break span,
+.program-table td.program-cell-election span {
+  font-weight: 400;
+}
+
+/* Program mobile symposium cells (2026-12-28): explicit line breaks
+   without parentheses or slashes; sub-row band stays below. */
+.program-table .program-mobile-line {
+  display: block;
+  text-align: center;
+}
+.program-table .program-mobile-line--title {
+  font-weight: 700;
+  color: #202B68;
+}
+.program-table--mobile .program-cell-sub {
+  margin-top: 12px;
+}
+
+/* Speakers page (2026-12-28): Keynote speakers, desktop left avatar +
+   right content; mobile stacked and centered. */
+body.speakers-page-body .home-nav-links a[aria-current="page"] {
+  color: #000E5D;
+  font-weight: 700;
+}
+#main.speakers-page {
+  background: #fff;
+  color: #000E5D;
+  box-sizing: border-box;
+}
+#main.speakers-page .speakers-page-heading {
+  margin: 0;
+}
+.speakers-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.speakers-section-title {
+  margin-bottom: 32px;
+}
+.keynote-speaker-card {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding: 36px 0;
+  border-top: 1px solid #E2E1ED;
+  box-sizing: border-box;
+}
+.keynote-speaker-card:last-child {
+  border-bottom: 1px solid #E2E1ED;
+}
+.keynote-speaker-media {
+  margin: 0;
+  text-align: center;
+}
+.keynote-avatar {
+  display: block;
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: #EFEAF6;
+}
+.keynote-avatar-note {
+  margin-top: 12px;
+  color: #6B7094;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.keynote-speaker-body {
+  min-width: 0;
+}
+.keynote-speaker-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: 0 0 16px;
+  color: #202B68;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .02em;
+}
+.keynote-speaker-name-en {
+  color: #545D88;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.keynote-titles {
+  margin: 0 0 20px;
+  padding-left: 1.3em;
+  color: #202B68;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.keynote-titles li + li {
+  margin-top: 4px;
+}
+.keynote-bio {
+  margin: 0;
+  color: #2B2F55;
+  font-size: 16px;
+  line-height: 1.85;
+  text-align: justify;
+}
+.keynote-research-title {
+  margin: 24px 0 10px;
+  color: #202B68;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.keynote-research {
+  margin: 0;
+  padding-left: 1.3em;
+  color: #2B2F55;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.keynote-research li + li {
+  margin-top: 4px;
+}
+@media (max-width: 768px) {
+  .speakers-container {
+    width: calc(100% - 36px);
+  }
+  .keynote-speaker-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 30px 0;
+    text-align: center;
+  }
+  .keynote-avatar {
+    width: 180px;
+    height: 180px;
+  }
+  .keynote-speaker-name {
+    justify-content: center;
+    text-align: center;
+  }
+  .keynote-titles,
+  .keynote-research {
+    display: inline-block;
+    text-align: left;
+  }
+  .keynote-bio {
+    text-align: left;
+  }
+  .keynote-research-title {
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  .keynote-avatar {
+    width: 160px;
+    height: 160px;
+  }
+  .keynote-speaker-name {
+    font-size: 24px;
+  }
+}
+body.english .keynote-speaker-name-en {
+  display: none;
+}
+
+/* Minamizawa speaker tweak (2026-12-28): two-line 24pt name, 472px rule,
+   bullet-free titles, blue 16pt sub-headings. Yen card unchanged. */
+.keynote-speaker-name--minamizawa {
+  display: block;
+  margin-bottom: 0;
+  line-height: 1.15;
+}
+.keynote-speaker-name--minamizawa .keynote-name-zh,
+.keynote-speaker-name--minamizawa .keynote-name-en--minamizawa {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #202B68;
+}
+.keynote-speaker-name--minamizawa .keynote-name-en--minamizawa {
+  margin-top: 4px;
+  font-family: "Noto Sans TC", Arial, sans-serif;
+  letter-spacing: .01em;
+}
+body.english .keynote-speaker-name--minamizawa .keynote-name-zh {
+  display: none;
+}
+body.english .keynote-speaker-name--minamizawa .keynote-name-en--minamizawa {
+  margin-top: 0;
+}
+.keynote-name-rule {
+  width: 472px;
+  max-width: 100%;
+  height: 1px;
+  margin: 16px 0 0;
+  border: 0;
+  background: #EBE9F1;
+}
+.keynote-titles--minamizawa {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 20px;
+  color: #000E5D;
+}
+.keynote-titles--minamizawa li {
+  font-size: 21.33px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.keynote-titles--minamizawa li.keynote-title-lead {
+  font-size: 26.67px;
+}
+.keynote-titles--minamizawa .keynote-title-rest {
+  font-weight: 400;
+}
+.keynote-intro-title,
+.keynote-research-title--minamizawa {
+  margin: 24px 0 10px;
+  color: #5979B6;
+  font-size: 21.33px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.keynote-intro-title {
+  margin-top: 24px;
+}
+.keynote-bio--minamizawa {
+  font-size: 16px;
+}
+@media (max-width: 768px) {
+  .keynote-name-rule {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .keynote-titles--minamizawa {
+    display: block;
+    text-align: left;
+  }
+}
+body.english .keynote-speaker-name--minamizawa .keynote-name-en--minamizawa {
+  display: block;
+}
+
+/* Speakers unify tweak (2026-12-28): 264px avatars, Yen follows the
+   Minamizawa spec, 2nd/3rd title rows use #393939. */
+.keynote-avatar {
+  width: 264px;
+  height: 264px;
+  max-width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  flex-shrink: 0;
+}
+.keynote-speaker-card {
+  grid-template-columns: 264px minmax(0, 1fr);
+}
+.keynote-speaker-name--yen {
+  display: block;
+  margin-bottom: 0;
+  line-height: 1.15;
+}
+.keynote-speaker-name--yen .keynote-name-zh,
+.keynote-speaker-name--yen .keynote-name-en--yen {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #202B68;
+}
+.keynote-speaker-name--yen .keynote-name-en--yen {
+  margin-top: 4px;
+  font-family: "Noto Sans TC", Arial, sans-serif;
+  letter-spacing: .01em;
+}
+body.english .keynote-speaker-name--yen .keynote-name-zh {
+  display: none;
+}
+body.english .keynote-speaker-name--yen .keynote-name-en--yen {
+  display: block;
+  margin-top: 0;
+}
+.keynote-titles--yen {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 20px;
+  color: #393939;
+}
+.keynote-titles--yen li {
+  font-size: 21.33px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.keynote-titles--yen li.keynote-title-lead {
+  font-size: 26.67px;
+  color: #000E5D;
+}
+.keynote-titles--yen .keynote-title-rest {
+  font-weight: 400;
+}
+.keynote-titles--minamizawa li:not(.keynote-title-lead) {
+  color: #393939;
+}
+.keynote-research-title--yen {
+  color: #5979B6;
+  font-size: 21.33px;
+}
+.keynote-bio--yen {
+  font-size: 16px;
+}
+@media (max-width: 768px) {
+  .keynote-titles--yen {
+    display: block;
+    text-align: left;
+  }
+}
+
+/* Speakers unify fix (2026-12-28): keep single-column stacking on mobile
+   so the 264px avatar column cannot overflow the viewport. */
+@media (max-width: 768px) {
+  .keynote-speaker-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .keynote-avatar {
+    width: min(264px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+  .keynote-speaker-name--minamizawa .keynote-name-zh,
+  .keynote-speaker-name--minamizawa .keynote-name-en--minamizawa,
+  .keynote-speaker-name--yen .keynote-name-zh,
+  .keynote-speaker-name--yen .keynote-name-en--yen {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Speakers type hierarchy (2026-12-28): names 24px two-line, lead title
+   20px #000E5D, other titles 16px #393939, all other copy 16px. */
+.keynote-speaker-name--minamizawa .keynote-name-zh,
+.keynote-speaker-name--minamizawa .keynote-name-en--minamizawa,
+.keynote-speaker-name--yen .keynote-name-zh,
+.keynote-speaker-name--yen .keynote-name-en--yen {
+  font-size: 24px;
+}
+.keynote-titles--minamizawa li,
+.keynote-titles--yen li {
+  font-size: 16px;
+  color: #393939;
+}
+.keynote-titles--minamizawa li.keynote-title-lead,
+.keynote-titles--yen li.keynote-title-lead {
+  font-size: 20px;
+  color: #000E5D;
+}
+.keynote-intro-title,
+.keynote-research-title--minamizawa,
+.keynote-research-title--yen {
+  font-size: 16px;
+  color: #5979B6;
+}
+.keynote-bio,
+.keynote-bio--minamizawa,
+.keynote-bio--yen,
+.keynote-research {
+  font-size: 16px;
+}
+
+/* Speakers divider removal (2026-12-28): drop the card top/bottom rules
+   (above the first name, between speakers, below the last list) and keep
+   only spacing. The 472px name rule and section gradient stay. */
+.keynote-speaker-card,
+.keynote-speaker-card:last-child {
+  border-top: 0;
+  border-bottom: 0;
+}
+.keynote-speaker-card:last-child {
+  padding-bottom: 0;
+}
+
+/* Header logo mobile size (2026-12-28): desktop stays 104x48 (existing
+   override); <=768px uses 86.25x40. Divider/text/nav/header box unchanged. */
+@media (max-width: 768px) {
+  body .site-header .header-brand-link .header-event-logo {
+    width: 86.25px;
+    height: 40px;
+    max-width: none;
+    object-fit: contain;
+  }
+}

@@ -6712,3 +6712,440 @@ body.english .keynote-speaker-name--yen .keynote-name-en--yen {
     object-fit: contain;
   }
 }
+
+/* Organization page (2026-12-28): leadership center/pair, dashed committee
+   cards with lavender title bars, advisors centered at bottom. */
+#main.organization-page {
+  background: #fff;
+  color: #000E5D;
+  box-sizing: border-box;
+}
+#main.organization-page .organization-page-heading {
+  margin: 0;
+}
+.organization-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.org-role-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: #202B68;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+}
+.org-role-title::after {
+  content: "";
+  display: block;
+  width: 341px;
+  max-width: 100%;
+  height: 3px;
+  flex: none;
+  background: linear-gradient(90deg, #5979B6 0%, #A77CF0 50%, var(--B-P, #F5C3B5) 100%);
+}
+.org-role-block--center .org-role-title,
+.org-role-title--center {
+  align-items: center;
+  text-align: center;
+}
+.org-leadership {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.org-leadership-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.org-people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #2B2F55;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.org-people li + li {
+  margin-top: 6px;
+}
+.org-people strong {
+  color: #202B68;
+  font-weight: 700;
+}
+.org-role-block--center {
+  text-align: center;
+}
+.org-people--inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 36px;
+}
+.org-people--inline li + li {
+  margin-top: 0;
+}
+.org-committees {
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.org-committee-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.org-committee-card {
+  border: 1px dashed #C9C2DE;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-sizing: border-box;
+}
+.org-committee-title {
+  margin: 0;
+  padding: 14px 22px;
+  background: #EFEAF6;
+  color: #202B68;
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.org-committee-body {
+  padding: 20px 22px 22px;
+}
+.org-committee-body--two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.org-committee-body--grid2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+.org-subgroup-title {
+  margin: 0 0 10px;
+  color: #5979B6;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.org-advisors {
+  margin-top: 56px;
+  text-align: center;
+}
+.org-people--advisors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 36px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.org-people--advisors li + li {
+  margin-top: 0;
+}
+@media (max-width: 768px) {
+  .organization-container {
+    width: calc(100% - 36px);
+  }
+  .org-leadership {
+    gap: 36px;
+  }
+  .org-leadership-pair,
+  .org-committee-row,
+  .org-committee-body--two,
+  .org-committee-body--grid2x2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .org-role-title::after {
+    width: 100%;
+    height: 2px;
+  }
+  .org-role-block .org-role-title {
+    align-items: center;
+    text-align: center;
+  }
+  .org-role-block .org-people {
+    text-align: center;
+  }
+  .org-committees {
+    margin-top: 44px;
+  }
+  .org-advisors {
+    margin-top: 44px;
+  }
+}
+
+/* Organization page tuning (2026-12-28): center leadership blocks,
+   stack advisors vertically, narrow the layout column to match the
+   committee cards, and shorten the role-title gradient rules. */
+.organization-container {
+  width: min(980px, calc(100% - 48px));
+}
+.org-role-title {
+  align-items: center;
+  text-align: center;
+}
+.org-role-title::after {
+  width: 220px;
+  max-width: 100%;
+}
+.org-role-block {
+  text-align: center;
+}
+.org-role-block .org-people {
+  text-align: center;
+}
+.org-leadership {
+  gap: 48px;
+}
+.org-leadership-pair .org-role-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.org-people--stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.org-people--stack li + li {
+  margin-top: 0;
+}
+.org-people--advisors {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.org-people--advisors li + li {
+  margin-top: 0;
+}
+@media (max-width: 768px) {
+  .organization-container {
+    width: calc(100% - 36px);
+  }
+  .org-role-title::after {
+    width: 180px;
+  }
+}
+
+/* Organization page tuning 2 (2026-12-28): restore the wider layout
+   column so committee names stay on one line; top leadership and
+   committee cards share the same container edges. */
+.organization-container {
+  width: min(1200px, calc(100% - 48px));
+}
+@media (max-width: 768px) {
+  .organization-container {
+    width: calc(100% - 36px);
+  }
+}
+
+/* Organization page tuning 3 (2026-12-28): committee cards get a
+   1px dashed #D5CCE9 frame, a centered #EBE9F1 title bar, centered
+   subgroup titles with the same gradient rule as the top roles, and
+   vertically centered stacked people lists. */
+.org-committee-card {
+  border: 1px dashed #D5CCE9;
+}
+.org-committee-title {
+  background: #EBE9F1;
+  text-align: center;
+}
+.org-subgroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.org-subgroup-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  text-align: center;
+}
+.org-subgroup-title::after {
+  content: "";
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: 3px;
+  flex: none;
+  background: linear-gradient(90deg, #5979B6 0%, #A77CF0 50%, var(--B-P, #F5C3B5) 100%);
+}
+.org-subgroup .org-people {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.org-subgroup .org-people li + li {
+  margin-top: 0;
+}
+@media (max-width: 768px) {
+  .org-subgroup-title::after {
+    width: 180px;
+    height: 2px;
+  }
+}
+
+/* Organization page tuning 4 (2026-12-28): Academic and Publicity &
+   International cards stack their subgroups in a single centered
+   column (second subgroup below the first); subgroup titles match
+   the top role titles at 24px #000E5D with a 399px gradient rule. */
+.org-committee-body--two {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.org-subgroup-title {
+  color: #000E5D;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.org-subgroup-title::after {
+  width: 399px;
+  max-width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #5979B6 0%, #A77CF0 50%, var(--B-P, #F5C3B5) 100%);
+}
+@media (max-width: 768px) {
+  .org-subgroup-title {
+    font-size: 24px;
+  }
+  .org-subgroup-title::after {
+    width: 100%;
+    max-width: 399px;
+    height: 2px;
+  }
+}
+
+/* Organization page tuning 5 (2026-12-28): unify all block/subgroup
+   titles at 24px #000E5D centered with a 399px gradient rule matching
+   Conference Advisors, and set all people lists to 20px. */
+.org-role-title {
+  color: #000E5D;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.org-role-title::after {
+  width: 399px;
+  max-width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #5979B6 0%, #A77CF0 50%, var(--B-P, #F5C3B5) 100%);
+}
+.org-subgroup-title {
+  color: #000E5D;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.org-subgroup-title::after {
+  width: 399px;
+  max-width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #5979B6 0%, #A77CF0 50%, var(--B-P, #F5C3B5) 100%);
+}
+.org-people {
+  font-size: 20px;
+  line-height: 1.7;
+}
+@media (max-width: 768px) {
+  .org-role-title {
+    font-size: 24px;
+  }
+  .org-role-title::after {
+    width: 100%;
+    max-width: 399px;
+    height: 2px;
+  }
+  .org-subgroup-title {
+    font-size: 24px;
+  }
+  .org-subgroup-title::after {
+    width: 100%;
+    max-width: 399px;
+    height: 2px;
+  }
+  .org-people {
+    font-size: 20px;
+  }
+}
+
+/* Organization page tuning 6 (2026-12-28): people lists lose their
+   bold weight and become #000000 at 20px; committee bar titles become
+   24px/700 #777CB8; card frames become square-cornered with an 11px
+   dash rhythm in #D5CCE9 drawn as an SVG background so corners stay
+   continuous on all four sides. */
+.org-people,
+.org-people strong,
+.org-people span {
+  color: #000000;
+  font-weight: 400;
+}
+.org-committee-title {
+  color: #777CB8;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.org-committee-card {
+  border: none;
+  border-radius: 0;
+  background:
+    linear-gradient(#D5CCE9, #D5CCE9) top left / 11px 1px repeat-x,
+    linear-gradient(#D5CCE9, #D5CCE9) top right / 1px 11px repeat-y,
+    linear-gradient(#D5CCE9, #D5CCE9) bottom right / 11px 1px repeat-x,
+    linear-gradient(#D5CCE9, #D5CCE9) bottom left / 1px 11px repeat-y;
+  background-origin: border-box;
+}
+.org-committee-title {
+  border-radius: 0;
+}
+
+/* Organization page tuning 7 (2026-12-28): correct the 11px dash
+   rhythm — each 22px tile is half dash (#D5CCE9) and half transparent
+   gap on all four sides, square corners, no clipping. */
+.org-committee-card {
+  border: none;
+  border-radius: 0;
+  background:
+    linear-gradient(to right, #D5CCE9 0 11px, transparent 11px 22px) top left / 22px 1px repeat-x,
+    linear-gradient(to bottom, #D5CCE9 0 11px, transparent 11px 22px) top right / 1px 22px repeat-y,
+    linear-gradient(to right, #D5CCE9 0 11px, transparent 11px 22px) bottom right / 22px 1px repeat-x,
+    linear-gradient(to bottom, #D5CCE9 0 11px, transparent 11px 22px) bottom left / 1px 22px repeat-y;
+  background-origin: border-box;
+}
+
+/* Organization page tuning 8 (2026-12-28): mobile gradient rules —
+   outer role titles (Advisors, Chair, Vice Chairs, Secretariat,
+   Advisory Committee) use a 358px rule; committee subgroup titles
+   use a 316px rule. Both cap at 100% so narrow screens never overflow. */
+@media (max-width: 768px) {
+  .org-role-title::after {
+    width: 358px;
+    max-width: 100%;
+  }
+  .org-subgroup-title::after {
+    width: 316px;
+    max-width: 100%;
+  }
+}

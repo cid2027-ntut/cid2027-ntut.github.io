@@ -7149,3 +7149,919 @@ body.english .keynote-speaker-name--yen .keynote-name-en--yen {
     max-width: 100%;
   }
 }
+
+/* Organization page tuning 9 (2026-12-29): on desktop the Academic
+   and Publicity & International cards become flex columns whose
+   bodies fill the card; the second subgroup is pushed to the bottom
+   with margin-top: auto so Publication Chair and International
+   Affairs Chairs share the same baseline. Mobile keeps the natural
+   stacked flow with no leftover space. */
+@media (min-width: 769px) {
+  .org-committee-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .org-committee-body--two {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .org-committee-body--two .org-subgroup:last-child {
+    margin-top: auto;
+    padding-top: 32px;
+  }
+}
+@media (max-width: 768px) {
+  .org-committee-card {
+    display: block;
+  }
+  .org-committee-body--two {
+    display: flex;
+    flex-direction: column;
+  }
+  .org-committee-body--two .org-subgroup:last-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* Home event timeline (appended override; does not rewrite existing rules) */
+.home-event-timeline {
+  position: relative;
+  margin-top: 56px;
+  padding: 18px 34px 8px 8px;
+  overflow: visible;
+}
+.home-timeline-watermark {
+  position: absolute;
+  top: -34px;
+  left: 0;
+  z-index: 0;
+  color: #d9d3ea;
+  opacity: 0.55;
+  font-size: clamp(56px, 7vw, 92px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  user-select: none;
+}
+.home-timeline-track {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-timeline-track::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 6%;
+  right: 22px;
+  height: 2px;
+  background: #c9c0e3;
+  transform: translateY(-50%);
+}
+.home-timeline-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 16px solid #8f83c4;
+  transform: translateY(-50%);
+}
+.home-timeline-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 8px;
+}
+.home-timeline-node:nth-child(1) { align-items: flex-start; text-align: left; }
+.home-timeline-node:nth-child(4) { align-items: flex-end; text-align: right; padding-right: 22px; }
+.home-timeline-title {
+  order: 1;
+  min-height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: #393939;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding-bottom: 16px;
+}
+.home-timeline-node:nth-child(1) .home-timeline-title { justify-content: flex-start; }
+.home-timeline-node:nth-child(4) .home-timeline-title { justify-content: flex-end; }
+.home-timeline-marker {
+  order: 2;
+  position: relative;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  background: #777cb8;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #c9c0e3;
+  transform: rotate(45deg);
+}
+.home-timeline-date {
+  order: 3;
+  padding-top: 16px;
+  color: #393939;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.home-timeline-date small {
+  font-size: 14px;
+  font-weight: 500;
+  vertical-align: baseline;
+}
+.home-timeline-node--featured .home-timeline-title {
+  color: #000e5d;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.home-timeline-node--featured .home-timeline-date {
+  color: #000e5d;
+  font-size: 34px;
+  font-weight: 800;
+}
+.home-timeline-node--featured .home-timeline-date small {
+  font-size: 18px;
+  font-weight: 700;
+}
+.home-timeline-node--featured .home-timeline-marker {
+  width: 18px;
+  height: 18px;
+  background: #000e5d;
+}
+@media (max-width: 768px) {
+  .home-event-timeline {
+    margin-top: 44px;
+    padding: 8px 0 0 2px;
+  }
+  .home-timeline-watermark {
+    top: -26px;
+    font-size: 58px;
+  }
+  .home-timeline-track {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-left: 7px;
+  }
+  .home-timeline-track::before {
+    top: 10px;
+    bottom: 10px;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    transform: none;
+  }
+  .home-timeline-track::after {
+    top: auto;
+    bottom: -2px;
+    left: 0;
+    right: auto;
+    border-top: 16px solid #8f83c4;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 0;
+    transform: none;
+  }
+  .home-timeline-node,
+  .home-timeline-node:nth-child(1),
+  .home-timeline-node:nth-child(4) {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 0 0 0 30px;
+    min-height: 34px;
+  }
+  .home-timeline-title {
+    order: 2;
+    min-height: 0;
+    flex: 1 1 auto;
+    padding: 0 10px 0 0;
+    font-size: 16px;
+    justify-content: flex-start;
+  }
+  .home-timeline-node:nth-child(1) .home-timeline-title,
+  .home-timeline-node:nth-child(4) .home-timeline-title { justify-content: flex-start; }
+  .home-timeline-marker {
+    order: 1;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    margin-top: -7px;
+  }
+  .home-timeline-date {
+    order: 3;
+    flex: 0 0 auto;
+    padding-top: 0;
+    font-size: 17px;
+    text-align: right;
+  }
+  .home-timeline-node--featured .home-timeline-title { font-size: 21px; }
+  .home-timeline-node--featured .home-timeline-date { font-size: 23px; }
+  .home-timeline-node--featured .home-timeline-date small { font-size: 14px; }
+  .home-timeline-node--featured .home-timeline-marker { margin-top: -9px; }
+}
+
+/* Timeline height fix: allow hero container to grow so vertical timeline is not clipped */
+body[data-page="home"] .home-hero-inner {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+@media (max-width: 768px) {
+  body[data-page="home"] .home-hero-inner {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    grid-template-rows: auto auto !important;
+  }
+}
+
+/* Timeline overflow fix: grow hero on mobile, clip only horizontal art overflow on section */
+@media (max-width: 768px) {
+  body[data-page="home"] .home-hero {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  body[data-page="home"] .home-hero-inner {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    grid-template-rows: 241px auto auto !important;
+  }
+  body[data-page="home"] .home-hero-art {
+    overflow: hidden !important;
+  }
+  body[data-page="home"] .home-event-timeline {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Timeline refinement: italic 2027 watermark, navy titles, borderless diamonds, centered track */
+.home-event-timeline {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-top: 48px;
+}
+.home-timeline-watermark {
+  top: -34px;
+  left: 8px;
+  color: #D5CCE9;
+  opacity: 0.4;
+  font-size: clamp(64px, 7.5vw, 100px);
+  font-style: italic;
+}
+.home-timeline-title {
+  color: #000E5D;
+  font-size: 20px;
+}
+.home-timeline-node--featured .home-timeline-title {
+  color: #000E5D;
+  font-size: 32px;
+}
+.home-timeline-marker {
+  width: 16px;
+  height: 16px;
+  background: #A69BCF;
+  border: none;
+  box-shadow: none;
+}
+.home-timeline-node--featured .home-timeline-marker {
+  width: 16px;
+  height: 16px;
+  background: #A69BCF;
+  border: none;
+  box-shadow: none;
+}
+.home-timeline-track::after {
+  border-left-color: #A69BCF;
+}
+@media (max-width: 768px) {
+  .home-event-timeline {
+    max-width: 100%;
+    margin-top: 52px;
+    padding-top: 44px;
+  }
+  .home-timeline-watermark {
+    top: -32px;
+    font-size: clamp(64px, 7.5vw, 100px);
+  }
+  .home-timeline-title {
+    color: #000E5D;
+    font-size: 16px;
+  }
+  .home-timeline-node--featured .home-timeline-title {
+    font-size: 21px;
+  }
+  .home-timeline-marker,
+  .home-timeline-node--featured .home-timeline-marker {
+    margin-top: -8px;
+    background: #A69BCF;
+    border: none;
+    box-shadow: none;
+  }
+  .home-timeline-track::after {
+    border-top-color: #A69BCF;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+  }
+}
+
+/* Timeline final alignment: shared 1200px reading width, watermark clear of first node */
+.home-event-timeline {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-top: 92px;
+}
+.home-timeline-watermark {
+  top: -52px;
+  left: 0;
+  z-index: 0;
+  font-size: clamp(64px, 7.5vw, 100px);
+  font-style: italic;
+  color: #D5CCE9;
+  opacity: 0.4;
+  pointer-events: none;
+  user-select: none;
+}
+.home-timeline-track {
+  z-index: 1;
+}
+.home-timeline-node:nth-child(4) .home-timeline-marker {
+  background: #A69BCF;
+  border: none;
+  box-shadow: none;
+}
+@media (max-width: 768px) {
+  .home-event-timeline {
+    width: 100%;
+    max-width: 100%;
+    padding-top: 52px;
+  }
+  .home-timeline-watermark {
+    top: -44px;
+    left: 2px;
+    font-size: clamp(58px, 16vw, 72px);
+  }
+}
+
+/* Timeline nodes only: pull the four node blocks toward the center; watermark and axis line untouched */
+@media (min-width: 769px) {
+  .home-timeline-track {
+    grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 72px;
+  }
+  .home-timeline-node:nth-child(1) {
+    grid-column: 2;
+    align-items: center;
+    text-align: center;
+  }
+  .home-timeline-node:nth-child(2) { grid-column: 3; }
+  .home-timeline-node:nth-child(3) { grid-column: 4; }
+  .home-timeline-node:nth-child(4) {
+    grid-column: 5;
+    align-items: center;
+    text-align: center;
+    padding-right: 8px;
+  }
+  .home-timeline-node:nth-child(1) .home-timeline-title,
+  .home-timeline-node:nth-child(4) .home-timeline-title {
+    justify-content: center;
+  }
+}
+
+/* Timeline nodes inset correction: equal columns with track padding; watermark and axis line untouched */
+@media (min-width: 769px) {
+  .home-timeline-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+  .home-timeline-node:nth-child(1) {
+    grid-column: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .home-timeline-node:nth-child(2),
+  .home-timeline-node:nth-child(3) {
+    grid-column: auto;
+  }
+  .home-timeline-node:nth-child(4) {
+    grid-column: auto;
+    align-items: flex-end;
+    text-align: right;
+    padding-right: 22px;
+  }
+  .home-timeline-node:nth-child(1) .home-timeline-title { justify-content: flex-start; }
+  .home-timeline-node:nth-child(4) .home-timeline-title { justify-content: flex-end; }
+}
+
+/* Timeline v3: 1200px axis edge-to-edge, three diamonds only, featured node before arrow */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .home-timeline-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .home-timeline-track::before {
+    left: 0;
+    right: 18px;
+  }
+  .home-timeline-track::after {
+    right: 0;
+  }
+  .home-timeline-node:nth-child(1) .home-timeline-marker,
+  .home-timeline-node:nth-child(4) .home-timeline-marker {
+    display: none;
+  }
+  .home-timeline-node:nth-child(2) .home-timeline-marker,
+  .home-timeline-node:nth-child(3) .home-timeline-marker {
+    background: #A69BCF;
+    border: none;
+    box-shadow: none;
+  }
+  .home-timeline-node:nth-child(4) {
+    padding-right: 28px;
+  }
+}
+
+/* Timeline v3 correction: diamonds on first three nodes only, axis spans full 1200px container */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .home-timeline-track {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .home-timeline-node:nth-child(1) {
+    align-items: center;
+    text-align: center;
+  }
+  .home-timeline-node:nth-child(1) .home-timeline-title {
+    justify-content: center;
+  }
+  .home-timeline-node:nth-child(1) .home-timeline-marker,
+  .home-timeline-node:nth-child(2) .home-timeline-marker,
+  .home-timeline-node:nth-child(3) .home-timeline-marker {
+    display: block;
+    background: #A69BCF;
+    border: none;
+    box-shadow: none;
+  }
+  .home-timeline-node:nth-child(4) .home-timeline-marker {
+    visibility: hidden;
+    background: #A69BCF;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* Timeline v3 spacing correction: restore top gap so watermark clears hero copy; horizontal centering unchanged */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    margin-top: 56px;
+  }
+}
+
+/* Timeline Figma alignment: left-aligned flex node group (110px gap) inside 1200px reading width */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 56px auto 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .home-timeline-track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 110px;
+    max-width: 881px;
+    margin-right: auto;
+    margin-left: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .home-timeline-track::before {
+    left: 0;
+    right: 18px;
+  }
+  .home-timeline-track::after {
+    right: 0;
+  }
+  .home-timeline-node {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+  }
+  .home-timeline-node:nth-child(1),
+  .home-timeline-node:nth-child(4) {
+    align-items: flex-start;
+    text-align: left;
+    padding-right: 0;
+  }
+  .home-timeline-title {
+    justify-content: flex-start;
+    color: #000E5D;
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  .home-timeline-node:nth-child(1) .home-timeline-title,
+  .home-timeline-node:nth-child(4) .home-timeline-title {
+    justify-content: flex-start;
+  }
+  .home-timeline-node--featured .home-timeline-title {
+    color: #000E5D;
+    font-size: 32px;
+    white-space: nowrap;
+  }
+  .home-timeline-marker,
+  .home-timeline-node--featured .home-timeline-marker {
+    display: block;
+    visibility: visible;
+    width: 10px;
+    height: 10px;
+    background: #A69BCF;
+    border: none;
+    box-shadow: none;
+  }
+  .home-timeline-date {
+    color: #000E5D;
+    font-size: 20px;
+  }
+  .home-timeline-node--featured .home-timeline-date {
+    color: #000E5D;
+    font-size: 34px;
+  }
+  .home-timeline-node--featured .home-timeline-date small {
+    font-size: 18px;
+  }
+}
+
+/* Timeline Figma correction: axis spans full container, all four 10px diamonds visible */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    position: relative;
+  }
+  .home-timeline-track {
+    max-width: 881px;
+  }
+  .home-timeline-track::before {
+    left: 0;
+    right: -319px;
+  }
+  .home-timeline-track::after {
+    right: -337px;
+  }
+  .home-timeline-node:nth-child(4) .home-timeline-marker {
+    display: block;
+    visibility: visible;
+    width: 10px;
+    height: 10px;
+    background: #A69BCF;
+    border: none;
+    box-shadow: none;
+  }
+  .home-timeline-marker {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Timeline final correction: centered 1200px container, full-width axis, centered node group */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 56px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .home-timeline-track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 110px;
+    max-width: 881px;
+    margin: 0 auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .home-timeline-track::before {
+    left: 0;
+    right: 18px;
+  }
+  .home-timeline-track::after {
+    right: 0;
+  }
+  .home-timeline-watermark {
+    top: -32px;
+    left: 0;
+    font-size: clamp(64px, 7.5vw, 110px);
+  }
+}
+
+/* Timeline final correction 2: full-width track so axis spans container in both languages */
+@media (min-width: 769px) {
+  .home-timeline-track {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    justify-content: center;
+  }
+  .home-timeline-track::before {
+    left: 0;
+    right: 18px;
+  }
+  .home-timeline-track::after {
+    right: 0;
+  }
+}
+
+/* Mobile timeline final fix: 10px diamonds centered on vertical axis, no tail arrow, desktop-matching dates */
+@media (max-width: 768px) {
+  .home-timeline-track::after {
+    content: none;
+    display: none;
+  }
+  .home-timeline-marker,
+  .home-timeline-node--featured .home-timeline-marker {
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    margin-left: -4px;
+    background: #A69BCF;
+    border: none;
+    box-shadow: none;
+  }
+  .home-timeline-date {
+    font-size: 20px;
+    font-weight: 600;
+    color: #000E5D;
+  }
+  .home-timeline-date small {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .home-timeline-node--featured .home-timeline-date {
+    font-size: 34px;
+    font-weight: 800;
+    color: #000E5D;
+  }
+  .home-timeline-node--featured .home-timeline-date small {
+    font-size: 18px;
+    font-weight: 700;
+  }
+}
+
+/* Timeline baseline alignment: all desktop diamonds share the featured node's centerline */
+@media (min-width: 769px) {
+  .home-timeline-track::before {
+    top: calc(100% - 61px);
+    transform: none;
+  }
+  .home-timeline-track::after {
+    top: calc(100% - 61px);
+    transform: translateY(-50%);
+  }
+  .home-timeline-node {
+    justify-content: flex-end;
+  }
+  .home-timeline-title {
+    min-height: 0;
+    flex: 0 0 auto;
+  }
+  .home-timeline-marker {
+    margin-top: 16px;
+  }
+  .home-timeline-date {
+    margin-top: 16px;
+    padding-top: 0;
+  }
+}
+
+/* Mobile timeline date alignment: fixed right column, tabular numbers, uniform row rhythm */
+@media (max-width: 768px) {
+  .home-timeline-node,
+  .home-timeline-node--featured {
+    min-height: 41px;
+  }
+  .home-timeline-date {
+    flex: 0 0 150px;
+    width: 150px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    align-self: center;
+  }
+  .home-timeline-node--featured .home-timeline-date {
+    line-height: 1.2;
+  }
+  .home-timeline-date small {
+    vertical-align: baseline;
+  }
+}
+
+/* Timeline baseline alignment 2: fixed title band + container-anchored axis/diamonds (desktop) */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    --tl-axis-y: 92px;
+  }
+  .home-timeline-track {
+    padding-top: 0;
+  }
+  .home-timeline-track::before {
+    top: var(--tl-axis-y);
+    transform: none;
+  }
+  .home-timeline-track::after {
+    top: var(--tl-axis-y);
+    transform: translateY(-50%);
+  }
+  .home-timeline-node {
+    justify-content: flex-start;
+  }
+  .home-timeline-title {
+    height: 56px;
+    min-height: 56px;
+    flex: 0 0 56px;
+    align-items: flex-end;
+  }
+  .home-timeline-node--featured .home-timeline-title {
+    height: 56px;
+    min-height: 56px;
+  }
+  .home-timeline-marker,
+  .home-timeline-node--featured .home-timeline-marker {
+    position: absolute;
+    top: var(--tl-axis-y);
+    left: 0;
+    margin: 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .home-timeline-date {
+    margin-top: 92px;
+    padding-top: 0;
+  }
+}
+
+/* Mobile timeline date alignment 2: uniform row height and pitch */
+@media (max-width: 768px) {
+  .home-timeline-track {
+    gap: 22px;
+  }
+  .home-timeline-node,
+  .home-timeline-node--featured {
+    height: 41px;
+    min-height: 41px;
+  }
+  .home-timeline-title {
+    display: flex;
+    align-items: center;
+    min-height: 0;
+  }
+}
+
+/* Timeline baseline alignment 3: axis through diamond centers, date gap restored (desktop) */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    --tl-axis-y: 93px;
+  }
+  .home-timeline-title {
+    height: 76px;
+    min-height: 76px;
+    flex: 0 0 76px;
+  }
+  .home-timeline-node--featured .home-timeline-title {
+    height: 76px;
+    min-height: 76px;
+  }
+  .home-timeline-date {
+    margin-top: 16px;
+  }
+}
+
+/* Timeline baseline alignment 4: axis center = diamond center; date sits below axis (desktop) */
+@media (min-width: 769px) {
+  .home-event-timeline {
+    --tl-axis-y: 92px;
+  }
+  .home-timeline-track::before {
+    top: 91px;
+  }
+  .home-timeline-track::after {
+    top: 92px;
+  }
+  .home-timeline-title {
+    height: 92px;
+    min-height: 92px;
+    flex: 0 0 92px;
+    padding-bottom: 16px;
+  }
+  .home-timeline-node--featured .home-timeline-title {
+    height: 92px;
+    min-height: 92px;
+  }
+  .home-timeline-date {
+    margin-top: 16px;
+  }
+}
+
+/* Watermark vertical shift: move 2027 down 34px toward Figma -34 annotation (desktop only) */
+@media (min-width: 769px) {
+  .home-timeline-watermark {
+    top: 2px;
+    z-index: 0;
+  }
+}
+
+/* Organization committee alignment (Method A): fixed upper band, lower subgroups top-aligned (desktop) */
+@media (min-width: 769px) {
+  .org-committee-row {
+    align-items: stretch;
+  }
+  .org-committee-row .org-committee-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .org-committee-row .org-committee-body--two {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    flex: 1 1 auto;
+  }
+  .org-committee-row .org-committee-body--two .org-subgroup:first-child {
+    min-height: 290px;
+  }
+  .org-committee-row .org-committee-body--two .org-subgroup:last-child {
+    margin-top: 0;
+    padding-top: 0;
+    align-self: start;
+  }
+}
+@media (max-width: 768px) {
+  .org-committee-row .org-committee-card {
+    height: auto;
+  }
+  .org-committee-row .org-committee-body--two {
+    display: flex;
+    flex-direction: column;
+    align-content: normal;
+  }
+  .org-committee-row .org-committee-body--two .org-subgroup:first-child {
+    min-height: 0;
+  }
+  .org-committee-row .org-committee-body--two .org-subgroup:last-child {
+    margin-top: 0;
+    padding-top: 0;
+    align-self: stretch;
+  }
+}

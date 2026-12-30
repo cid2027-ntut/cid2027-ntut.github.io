@@ -8065,3 +8065,80 @@ body[data-page="home"] .home-hero-inner {
     align-self: stretch;
   }
 }
+
+/* Desktop timeline columns are language-independent; English labels wrap inside fixed cells */
+@media (min-width: 769px) {
+  .home-timeline-track {
+    display: grid;
+    grid-template-columns: 120px 120px 120px 160px;
+    column-gap: clamp(0px, calc((100% - 520px) / 3), 110px);
+    width: min(850px, 100%);
+    max-width: none;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  .home-timeline-track::before,
+  .home-timeline-track::after {
+    content: none;
+    display: none;
+  }
+  .home-timeline-node,
+  .home-timeline-node:nth-child(1),
+  .home-timeline-node:nth-child(4) {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .home-timeline-title {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .home-event-timeline::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 183px;
+    left: 0;
+    right: 18px;
+    height: 2px;
+    background: #c9c0e3;
+  }
+  .home-event-timeline::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 184px;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 16px solid #A69BCF;
+    transform: translateY(-50%);
+  }
+  body.english .home-timeline-node:not(.home-timeline-node--featured) .home-timeline-title {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    font-size: 18px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body.english .home-timeline-node--featured .home-timeline-title {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    font-size: 26px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 769px) {
+  body.english .home-event-timeline { transform: translateY(2px); }
+}
